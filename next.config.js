@@ -28,6 +28,9 @@ const nextConfig = {
 
   // Security headers
   async headers() {
+    const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL;
+    const apiOrigin = apiBase ? new URL(apiBase).origin : '';
+
     // Content Security Policy
     const cspDirectives = [
       "default-src 'self'",
@@ -35,7 +38,7 @@ const nextConfig = {
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "img-src 'self' data: https: blob:",
       "font-src 'self' https://fonts.gstatic.com",
-      "connect-src 'self' https://api.together.xyz https://challenges.cloudflare.com https://api.github.com",
+      `connect-src 'self' https://api.together.xyz https://challenges.cloudflare.com https://api.github.com${apiOrigin ? ` ${apiOrigin}` : ''}`,
       "frame-src https://challenges.cloudflare.com",
       "object-src 'none'",
       "base-uri 'self'",

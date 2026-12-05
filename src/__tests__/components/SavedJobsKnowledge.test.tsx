@@ -53,3 +53,40 @@ describe('SavedJobs — providedKnowledge block', () => {
     expect(screen.getByText('AWS ECS deploys')).toBeTruthy();
   });
 });
+
+it('completes an interview from a saved job and reopens its existing prep', async () => {
+  const cachedPrep = { starStories: [], technicalTopics: [], salaryScript: {}, keyQuestions: ['Como é a equipe?'] };
+  const job = { ...jobWithKnowledge, interviewPrep: JSON.stringify(cachedPrep) };
+  const questions = ['O que construiu?', 'Como testou?', 'Qual foi o impacto?'];
+  const csrf = 'a'.repeat(64);
+  const rounds: number[] = [];
+  global.fetch = vi.fn(async (url, init) => {
+    const path = new URL(String(url), 'http://localhost').pathname;
+    if (path === '/api/jobs/saved') return Response.json({ jobs: [job], total: 1 });
+    if (path === '/api/csrf') return Response.json({ csrfToken: csrf });
+    if (path === '/api/jobs/saved/job-1/mock-interview') {
+      expect(init?.credentials).toBe('include');
+      expect(new Headers(init?.headers).get('x-csrf-token')).toBe(csrf);
+      const { stage, turns } = JSON.parse(String(init?.body));
+      expect(stage).toBe('rh');
+      rounds.push(turns.length);
+      return Response.json({ question: questions[turns.length] ?? null, feedback: turns.length ? 'Feedback da rodada' : null, resumeSource: 'profile' });
+    }
+    throw new Error('URL inesperada ' + path);
+  });
+  render(<ToastProvider><ConfirmProvider>
+    <SavedJobs onJobRemoved={() => {}} onApplicationCreated={() => {}} />
+  </ConfirmProvider></ToastProvider>);
+  fireEvent.click(await screen.findByText('Simular entrevista'));
+  fireEvent.click(screen.getByText(/Iniciar simulação/));
+  for (const question of questions) {
+    fireEvent.change(await screen.findByRole('textbox', { name: new RegExp(question.slice(0, -1)) }), { target: { value: 'Minha resposta' } });
+    fireEvent.click(screen.getByText('Avaliar resposta'));
+  }
+  await screen.findByText('Simulação concluída.');
+  expect(rounds).toEqual([0, 1, 2, 3]);
+  fireEvent.click(screen.getByRole('button', { name: 'Fechar' }));
+  fireEvent.click(screen.getByText('Ver Prep'));
+  fireEvent.click(screen.getByRole('button', { name: /Perguntas/ }));
+  expect(screen.getByText('Como é a equipe?')).toBeVisible();
+});

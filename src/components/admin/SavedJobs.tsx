@@ -5,6 +5,7 @@ import BulkActionBar from './jobs/BulkActionBar';
 import AIGradeBadge from './jobs/AIGradeBadge';
 import AIAnalysisPanel, { type AIAnalysis } from './jobs/AIAnalysisPanel';
 import CVGeneratorButton from './jobs/CVGeneratorButton';
+import MockInterviewModal from './jobs/MockInterviewModal';
 import InterviewPrepModal, { type InterviewPrep } from './jobs/InterviewPrepModal';
 import ApplicationPackageModal from './jobs/ApplicationPackageModal';
 import { exportJobsToCSV, exportJobsToPDF, ExportableJob } from '@/lib/export';
@@ -94,6 +95,7 @@ export default function SavedJobs({ onJobRemoved, onApplicationCreated }: SavedJ
   const [expandedAnalysis, setExpandedAnalysis] = useState<string | null>(null);
   // Interview Prep state
   const [generatingPrep, setGeneratingPrep] = useState<string | null>(null);
+  const [mockJob, setMockJob] = useState<SavedJob | null>(null);
   const [prepModal, setPrepModal] = useState<{ job: SavedJob; prep: InterviewPrep } | null>(null);
   const [packageJob, setPackageJob] = useState<SavedJob | null>(null);
   // Contact editing state
@@ -1574,6 +1576,9 @@ export default function SavedJobs({ onJobRemoved, onApplicationCreated }: SavedJ
                   job={job}
                   onGenerated={fetchSavedJobs}
                 />
+                <button onClick={() => setMockJob(job)} className="px-3 py-1.5 text-sm bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300 rounded-lg">
+                  Simular entrevista
+                </button>
                 {/* Interview Prep Button */}
                 <button
                   onClick={() => handleInterviewPrep(job)}
@@ -1663,6 +1668,8 @@ export default function SavedJobs({ onJobRemoved, onApplicationCreated }: SavedJ
           </div>
         </div>
       ))}
+
+      {mockJob && <MockInterviewModal job={mockJob} onClose={() => setMockJob(null)} />}
 
       {/* Interview Prep Modal */}
       {prepModal && (

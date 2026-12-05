@@ -98,6 +98,7 @@ describe('jobs inline-AI — auth & csrf', () => {
     for (const path of [
       '/api/jobs/saved/j1/enrich',
       '/api/jobs/saved/j1/interview-prep',
+      '/api/jobs/saved/j1/mock-interview',
       '/api/jobs/generate-email',
       '/api/jobs/extract',
     ]) {
@@ -178,6 +179,38 @@ describe('jobs inline-AI — interview-prep', () => {
     expect(res.status).toBe(200);
     expect(await res.json()).toMatchObject({ success: true, prep: { starStories: [] } });
     expect(db.savedJob.update).toHaveBeenCalled();
+  });
+});
+
+describe('mock interview', () => {
+  const path = '/api/jobs/saved/j1/mock-interview';
+  const turn = { question: 'Como resolveu o incidente?', answer: 'Analisei os logs.' };
+
+  it('starts with one stage-specific question based on the submitted CV', async () => {
+    db.savedJob.findUnique.mockResolvedValue({ title: 'Dev', company: 'Acme' });
+    db.applicationPackage.findFirst.mockResolvedValue({ artifacts: [{ content: 'Archived experience' }] });
+    aiReturns(JSON.stringify({ feedback: null, question: turn.question }));
+    const response = await authed(path, { stage: 'tecnica', turns: [] });
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ feedback: null, question: turn.question, resumeSource: 'sent' });
+    expect(create.mock.calls[0][0].messages[0].content).toContain('Archived experience');
+    expect(db.resumeConfig.findUnique).not.toHaveBeenCalled();
+  });
+
+  it('evaluates answers and stops asking questions after the third', async () => {
+    db.savedJob.findUnique.mockResolvedValue({ title: 'Dev', company: 'Acme' });
+    for (const count of [1, 2, 3]) {
+      const result = { feedback: 'Explique como validou a correção.', question: count === 3 ? null : 'O que mediu?' };
+      aiReturns(JSON.stringify(result));
+      const response = await authed(path, { stage: 'rh', turns: Array(count).fill(turn) });
+      expect(await response.json()).toEqual({ ...result, resumeSource: 'profile' });
+    }
+  });
+
+  it('rejects invalid turns before invoking AI', async () => {
+    expect((await authed(path, { stage: 'rh', turns: [{ ...turn, answer: ' ' }] })).status).toBe(400);
+    expect((await authed(path, { stage: 'rh', turns: Array(4).fill(turn) })).status).toBe(400);
+    expect(create).not.toHaveBeenCalled();
   });
 });
 

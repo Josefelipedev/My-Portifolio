@@ -118,7 +118,10 @@ TOGETHER_API_KEY=xxx
 
 # API independente (frontend pós-split)
 NEXT_PUBLIC_API_BASE_URL=http://localhost:4000
+CORS_ALLOWED_ORIGINS=http://localhost:3000
 ```
+
+Para usar o painel de vagas localmente, inicie também a API com `npm run api:dev` em outro terminal. O painel usa as duas origens acima, o PostgreSQL configurado e o provedor de IA da API para a simulação de entrevista.
 
 ## Uso
 
