@@ -75,6 +75,27 @@ describe('build', () => {
     const withEmail = await buildFixture(() => {}, path);
     expect(withEmail.en).toContain('mailto:hello@example.org');
   });
+
+  it('puts what a recruiter looks for first: availability, role, contact, education', async () => {
+    const { en, pt } = await buildFixture();
+    expect(en).toContain('Open to backend / full-stack roles');
+    expect(pt).toContain('Aberto a vagas de back-end / full-stack');
+    expect(en.indexOf('id="work"')).toBeLessThan(en.indexOf('id="activity"'));
+    expect(en.indexOf('id="experience"')).toBeLessThan(en.indexOf('id="activity"'));
+    expect(en).toContain('Message me on LinkedIn');
+    expect(en).toContain('Universidade do Algarve');
+    expect(pt).toContain('Certificações');
+  });
+
+  it('hides the availability badge when the config leaves it out', async () => {
+    const raw = realConfigRaw();
+    delete raw.profile.availability;
+    const dir = await mkdtemp(join(tmpdir(), 'cfg-'));
+    const path = join(dir, 'portfolio.json');
+    await writeFile(path, JSON.stringify(raw));
+    const { en } = await buildFixture(() => {}, path);
+    expect(en).not.toContain('class="availability"');
+  });
 });
 
 describe('checkDist', () => {

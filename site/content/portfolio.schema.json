@@ -34,6 +34,26 @@
           "minLength": 1,
           "maxLength": 80
         },
+        "role": {
+          "type": "object",
+          "properties": {
+            "en": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "pt-BR": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          },
+          "required": [
+            "en",
+            "pt-BR"
+          ],
+          "additionalProperties": false
+        },
         "headline": {
           "type": "object",
           "properties": {
@@ -93,12 +113,93 @@
             "pt-BR"
           ],
           "additionalProperties": false
+        },
+        "availability": {
+          "type": "object",
+          "properties": {
+            "en": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "pt-BR": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            }
+          },
+          "required": [
+            "en",
+            "pt-BR"
+          ],
+          "additionalProperties": false
+        },
+        "yearsOfExperience": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60
+        },
+        "spokenLanguages": {
+          "maxItems": 6,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "object",
+                "properties": {
+                  "en": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  },
+                  "pt-BR": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  }
+                },
+                "required": [
+                  "en",
+                  "pt-BR"
+                ],
+                "additionalProperties": false
+              },
+              "level": {
+                "type": "object",
+                "properties": {
+                  "en": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  },
+                  "pt-BR": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  }
+                },
+                "required": [
+                  "en",
+                  "pt-BR"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "level"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
         "name",
+        "role",
         "headline",
-        "intro"
+        "intro",
+        "spokenLanguages"
       ],
       "additionalProperties": false
     },
@@ -355,6 +456,91 @@
         "additionalProperties": false
       }
     },
+    "education": {
+      "maxItems": 8,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "object",
+            "properties": {
+              "en": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "pt-BR": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              }
+            },
+            "required": [
+              "en",
+              "pt-BR"
+            ],
+            "additionalProperties": false
+          },
+          "institution": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "start": {
+            "type": "string",
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+          },
+          "end": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "title",
+          "institution",
+          "start",
+          "end"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "certifications": {
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "issuer": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+          }
+        },
+        "required": [
+          "name",
+          "issuer",
+          "date"
+        ],
+        "additionalProperties": false
+      }
+    },
     "skills": {
       "maxItems": 10,
       "type": "array",
@@ -435,6 +621,8 @@
     "activity",
     "featured",
     "experience",
+    "education",
+    "certifications",
     "skills",
     "links"
   ],
