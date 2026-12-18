@@ -33,9 +33,17 @@ export const portfolioConfigSchema = z
     profile: z
       .object({
         name: text(80),
+        /** Short role shown under the name (gradient line), e.g. "Full-Stack Developer". */
+        role: localized(80),
         headline: localized(160),
         intro: localized(600),
         location: localized(80).optional(),
+        /** Shown as a badge at the top only when set (e.g. open to roles, remote or on site). */
+        availability: localized(120).optional(),
+        yearsOfExperience: z.number().int().min(0).max(60).optional(),
+        spokenLanguages: z
+          .array(z.object({ name: localized(40), level: localized(40) }).strict())
+          .max(6),
       })
       .strict(),
     catalog: z
@@ -86,6 +94,21 @@ export const portfolioConfigSchema = z
           .strict(),
       )
       .max(12),
+    education: z
+      .array(
+        z
+          .object({
+            title: localized(120),
+            institution: text(120),
+            start: yearMonth,
+            end: yearMonth.nullable(),
+          })
+          .strict(),
+      )
+      .max(8),
+    certifications: z
+      .array(z.object({ name: text(100), issuer: text(80), date: yearMonth }).strict())
+      .max(20),
     skills: z
       .array(z.object({ category: localized(60), items: z.array(text(40)).min(1).max(20) }).strict())
       .max(10),

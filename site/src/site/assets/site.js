@@ -25,6 +25,7 @@
   var count = document.querySelector('[data-count]');
   var empty = document.querySelector('[data-empty]');
   var template = count ? count.getAttribute('data-template') : '';
+  var more = document.querySelector('[data-more]');
   form.hidden = false;
   form.addEventListener('submit', function (event) { event.preventDefault(); });
 
@@ -33,6 +34,8 @@
     var language = form.language.value;
     var category = form.category.value;
     var shown = 0;
+    // While filtering, every project is a candidate: open the "show all" list.
+    if (more && (q || language || category)) more.open = true;
     cards.forEach(function (card) {
       var match = (!q || card.getAttribute('data-search').indexOf(q) !== -1) &&
         (!language || card.getAttribute('data-language') === language) &&

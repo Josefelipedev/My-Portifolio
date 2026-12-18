@@ -6,6 +6,10 @@
   "defaultLanguage": "en",
   "profile": {
     "name": "José Felipe",
+    "role": {
+      "en": "Full-Stack Developer",
+      "pt-BR": "Desenvolvedor Full-Stack"
+    },
     "headline": {
       "en": "Backend-focused full-stack developer building SaaS products, real-time systems and API integrations.",
       "pt-BR": "Desenvolvedor full-stack com foco em back-end, criando produtos SaaS, sistemas em tempo real e integrações de API."
@@ -14,8 +18,225 @@
       "en": "I work mostly with TypeScript, Node.js, NestJS, React and Python. I moved from technical support (Linux, SSH, VoIP) to backend architecture and multi-tenant SaaS, and I am doing an MSc in Informatics Engineering at the University of the Algarve.",
       "pt-BR": "Trabalho principalmente com TypeScript, Node.js, NestJS, React e Python. Vim do suporte técnico (Linux, SSH, VoIP) para arquitetura de back-end e SaaS multi-tenant, e faço mestrado em Engenharia Informática na Universidade do Algarve."
     },
-    "location": { "en": "Faro, Portugal", "pt-BR": "Faro, Portugal" }
+    "location": {
+      "en": "Faro, Portugal",
+      "pt-BR": "Faro, Portugal"
+    },
+    "availability": {
+      "en": "Open to backend / full-stack roles · Remote or Faro / Algarve",
+      "pt-BR": "Aberto a vagas de back-end / full-stack · Remoto ou Faro / Algarve"
+    },
+    "yearsOfExperience": 3,
+    "spokenLanguages": [
+      {
+        "name": {
+          "en": "Portuguese",
+          "pt-BR": "Português"
+        },
+        "level": {
+          "en": "native",
+          "pt-BR": "nativo"
+        }
+      },
+      {
+        "name": {
+          "en": "English",
+          "pt-BR": "Inglês"
+        },
+        "level": {
+          "en": "intermediate",
+          "pt-BR": "intermediário"
+        }
+      }
+    ]
   },
+  "featured": [
+    {
+      "repository": "Josefelipedev/mini-sentry",
+      "title": "Mini Sentry",
+      "role": {
+        "en": "Sole author: SDK, API and dashboard.",
+        "pt-BR": "Autor único: SDK, API e painel."
+      },
+      "summary": {
+        "en": "A TypeScript SDK captures browser errors. A Fastify API stores them in PostgreSQL for inspection in a Next.js dashboard.",
+        "pt-BR": "Um SDK em TypeScript captura erros no navegador. Uma API em Fastify os grava no PostgreSQL para análise em um painel Next.js."
+      },
+      "stack": [
+        "TypeScript",
+        "Fastify",
+        "PostgreSQL",
+        "Next.js"
+      ]
+    },
+    {
+      "repository": "Josefelipedev/2026-IoT-GDA-G4",
+      "title": "Gateway Device App",
+      "role": {
+        "en": "Group project for the MSc IoT course (group 4).",
+        "pt-BR": "Projeto em grupo da disciplina de IoT do mestrado (grupo 4)."
+      },
+      "summary": {
+        "en": "A Java gateway that receives device telemetry over MQTT and tracks system resource usage.",
+        "pt-BR": "Um gateway em Java que recebe telemetria de dispositivos via MQTT e acompanha o uso de recursos do sistema."
+      },
+      "stack": [
+        "Java",
+        "MQTT",
+        "IoT"
+      ]
+    },
+    {
+      "repository": "Josefelipedev/cleancast",
+      "title": "CleanCast",
+      "role": {
+        "en": "Sole author.",
+        "pt-BR": "Autor único."
+      },
+      "summary": {
+        "en": "Noise removal and background blur for calls and streams on Linux, exposed as a virtual microphone and camera.",
+        "pt-BR": "Remoção de ruído e desfoque de fundo para chamadas e transmissões no Linux, como microfone e câmera virtuais."
+      },
+      "stack": [
+        "Rust",
+        "GTK 4",
+        "Linux"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "title": {
+        "en": "Founder & Software Engineer",
+        "pt-BR": "Fundador e engenheiro de software"
+      },
+      "organization": "TheChats.me",
+      "start": "2026-01",
+      "end": null,
+      "summary": {
+        "en": "Building an AI-assisted customer messaging platform (live chat, shared inbox and CRM) end to end: NestJS microservices, a React dashboard, a Python AI engine and the infrastructure.",
+        "pt-BR": "Construo de ponta a ponta uma plataforma de atendimento com IA (chat no site, caixa compartilhada e CRM): microsserviços NestJS, painel React, motor de IA em Python e a infraestrutura."
+      }
+    },
+    {
+      "title": {
+        "en": "Web Developer (part-time)",
+        "pt-BR": "Desenvolvedor web (meio período)"
+      },
+      "organization": "Angry Ventures",
+      "start": "2026-01",
+      "end": null,
+      "summary": {
+        "en": "WordPress plugins, React pages, a Chrome extension and integrations with third-party platforms.",
+        "pt-BR": "Plugins WordPress, páginas React, uma extensão do Chrome e integrações com plataformas de terceiros."
+      }
+    },
+    {
+      "title": {
+        "en": "From IT support to mid-level developer",
+        "pt-BR": "Do suporte técnico a desenvolvedor pleno"
+      },
+      "organization": "Tallk.me",
+      "start": "2022-04",
+      "end": "2025-07",
+      "summary": {
+        "en": "Started in technical support with Linux, SSH and VoIP, then built React interfaces and full-stack SaaS features with Node.js.",
+        "pt-BR": "Comecei no suporte técnico com Linux, SSH e VoIP e depois desenvolvi interfaces React e funcionalidades full-stack de SaaS com Node.js."
+      }
+    }
+  ],
+  "education": [
+    {
+      "title": {
+        "en": "MSc in Informatics Engineering",
+        "pt-BR": "Mestrado em Engenharia Informática"
+      },
+      "institution": "Universidade do Algarve",
+      "start": "2026-09",
+      "end": null
+    },
+    {
+      "title": {
+        "en": "Degree in Internet Systems",
+        "pt-BR": "Tecnólogo em Sistemas para Internet"
+      },
+      "institution": "Instituto Federal Catarinense",
+      "start": "2020-03",
+      "end": "2024-12"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Java Developer",
+      "issuer": "DIO",
+      "date": "2025-03"
+    },
+    {
+      "name": "React Native Developer",
+      "issuer": "DIO",
+      "date": "2024-11"
+    },
+    {
+      "name": "Docker Fundamentals",
+      "issuer": "Docker",
+      "date": "2024-09"
+    },
+    {
+      "name": ".NET Developer",
+      "issuer": "DIO",
+      "date": "2024-06"
+    },
+    {
+      "name": "React.js & Next.js",
+      "issuer": "Udemy",
+      "date": "2023-01"
+    },
+    {
+      "name": "PHP Programming",
+      "issuer": "Udemy",
+      "date": "2022-01"
+    }
+  ],
+  "skills": [
+    {
+      "category": {
+        "en": "Backend",
+        "pt-BR": "Back-end"
+      },
+      "items": [
+        "TypeScript",
+        "Node.js",
+        "NestJS",
+        "Python",
+        "PostgreSQL",
+        "PHP / Laravel"
+      ]
+    },
+    {
+      "category": {
+        "en": "Frontend and mobile",
+        "pt-BR": "Front-end e mobile"
+      },
+      "items": [
+        "React",
+        "React Native",
+        "Flutter"
+      ]
+    },
+    {
+      "category": {
+        "en": "Infrastructure",
+        "pt-BR": "Infraestrutura"
+      },
+      "items": [
+        "Docker",
+        "Linux",
+        "WireGuard",
+        "Cloudflare Workers",
+        "GitHub Actions"
+      ]
+    }
+  ],
   "catalog": {
     "mode": "public-owned",
     "includeForks": false,
@@ -43,84 +264,6 @@
     "showCalendar": true,
     "showLanguages": true
   },
-  "featured": [
-    {
-      "repository": "Josefelipedev/mini-sentry",
-      "title": "Mini Sentry",
-      "role": {
-        "en": "Sole author: SDK, API and dashboard.",
-        "pt-BR": "Autor único: SDK, API e painel."
-      },
-      "summary": {
-        "en": "A TypeScript SDK captures browser errors. A Fastify API stores them in PostgreSQL for inspection in a Next.js dashboard.",
-        "pt-BR": "Um SDK em TypeScript captura erros no navegador. Uma API em Fastify os grava no PostgreSQL para análise em um painel Next.js."
-      },
-      "stack": ["TypeScript", "Fastify", "PostgreSQL", "Next.js"]
-    },
-    {
-      "repository": "Josefelipedev/2026-IoT-GDA-G4",
-      "title": "Gateway Device App",
-      "role": {
-        "en": "Group project for the MSc IoT course (group 4).",
-        "pt-BR": "Projeto em grupo da disciplina de IoT do mestrado (grupo 4)."
-      },
-      "summary": {
-        "en": "A Java gateway that receives device telemetry over MQTT and tracks system resource usage.",
-        "pt-BR": "Um gateway em Java que recebe telemetria de dispositivos via MQTT e acompanha o uso de recursos do sistema."
-      },
-      "stack": ["Java", "MQTT", "IoT"]
-    },
-    {
-      "repository": "Josefelipedev/cleancast",
-      "title": "CleanCast",
-      "role": {
-        "en": "Sole author.",
-        "pt-BR": "Autor único."
-      },
-      "summary": {
-        "en": "Noise removal and background blur for calls and streams on Linux, exposed as a virtual microphone and camera.",
-        "pt-BR": "Remoção de ruído e desfoque de fundo para chamadas e transmissões no Linux, como microfone e câmera virtuais."
-      },
-      "stack": ["Rust", "GTK 4", "Linux"]
-    }
-  ],
-  "experience": [
-    {
-      "title": { "en": "Founder & Software Engineer", "pt-BR": "Fundador e engenheiro de software" },
-      "organization": "TheChats.me",
-      "start": "2026-01",
-      "end": null,
-      "summary": {
-        "en": "Building an AI-assisted customer messaging platform (live chat, shared inbox and CRM) end to end: NestJS microservices, a React dashboard, a Python AI engine and the infrastructure.",
-        "pt-BR": "Construo de ponta a ponta uma plataforma de atendimento com IA (chat no site, caixa compartilhada e CRM): microsserviços NestJS, painel React, motor de IA em Python e a infraestrutura."
-      }
-    },
-    {
-      "title": { "en": "Web Developer (part-time)", "pt-BR": "Desenvolvedor web (meio período)" },
-      "organization": "Angry Ventures",
-      "start": "2026-01",
-      "end": null,
-      "summary": {
-        "en": "WordPress plugins, React pages, a Chrome extension and integrations with third-party platforms.",
-        "pt-BR": "Plugins WordPress, páginas React, uma extensão do Chrome e integrações com plataformas de terceiros."
-      }
-    },
-    {
-      "title": { "en": "From IT support to mid-level developer", "pt-BR": "Do suporte técnico a desenvolvedor pleno" },
-      "organization": "Tallk.me",
-      "start": "2022-04",
-      "end": "2025-07",
-      "summary": {
-        "en": "Started in technical support with Linux, SSH and VoIP, then built React interfaces and full-stack SaaS features with Node.js.",
-        "pt-BR": "Comecei no suporte técnico com Linux, SSH e VoIP e depois desenvolvi interfaces React e funcionalidades full-stack de SaaS com Node.js."
-      }
-    }
-  ],
-  "skills": [
-    { "category": { "en": "Backend", "pt-BR": "Back-end" }, "items": ["TypeScript", "Node.js", "NestJS", "Python", "PostgreSQL", "PHP / Laravel"] },
-    { "category": { "en": "Frontend and mobile", "pt-BR": "Front-end e mobile" }, "items": ["React", "React Native", "Flutter"] },
-    { "category": { "en": "Infrastructure", "pt-BR": "Infraestrutura" }, "items": ["Docker", "Linux", "WireGuard", "Cloudflare Workers", "GitHub Actions"] }
-  ],
   "links": {
     "github": "https://github.com/Josefelipedev",
     "linkedin": "https://www.linkedin.com/in/jose-felipe-almeida-da-silva-a29665210"
