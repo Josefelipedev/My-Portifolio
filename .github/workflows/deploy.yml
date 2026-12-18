@@ -1,11 +1,10 @@
-# Deploys on push to main:
-#   The standalone API container (apps/api) on the VPS — the live backend.
-# The frontend (Worker) deploys from the web/pages-build branch (deploy-web.yml).
-name: Deploy
+# LEGACY — manual only. Deploys the standalone API container (apps/api) to the VPS.
+# The push trigger was removed on 2026-12-18 (portfolio migration, stage 1): a merge to
+# main must never run `prisma db push` on the production database again. The workflow
+# is also disabled in the repository settings. The public page is now built by pages.yml.
+name: Deploy (legacy API)
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 jobs:

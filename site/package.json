@@ -1,0 +1,26 @@
+{
+  "name": "@portfolio/static-site",
+  "private": true,
+  "type": "module",
+  "description": "Static portfolio page generated from public GitHub data and an approved public config.",
+  "scripts": {
+    "build": "tsx src/build.ts",
+    "check:dist": "tsx scripts/check-dist.ts",
+    "schema": "tsx scripts/write-schema.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "preview": "tsx scripts/preview.ts"
+  },
+  "dependencies": {
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

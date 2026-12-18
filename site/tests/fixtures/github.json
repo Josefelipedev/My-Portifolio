@@ -1,0 +1,297 @@
+{
+ "repos": [
+  {
+   "id": 1,
+   "name": "mini-sentry",
+   "fullName": "Josefelipedev/mini-sentry",
+   "ownerLogin": "Josefelipedev",
+   "description": "Synthetic: browser error monitoring",
+   "htmlUrl": "https://github.com/Josefelipedev/mini-sentry",
+   "homepage": null,
+   "language": "TypeScript",
+   "topics": [],
+   "fork": false,
+   "archived": false,
+   "private": false,
+   "visibility": "public",
+   "mirror": false,
+   "size": 100,
+   "defaultBranch": "main",
+   "stars": 2,
+   "forks": 0,
+   "pushedAt": "2026-12-10T10:00:00Z",
+   "createdAt": "2025-01-01T00:00:00Z"
+  },
+  {
+   "id": 2,
+   "name": "2026-IoT-GDA-G4",
+   "fullName": "Josefelipedev/2026-IoT-GDA-G4",
+   "ownerLogin": "Josefelipedev",
+   "description": "Synthetic: IoT gateway",
+   "htmlUrl": "https://github.com/Josefelipedev/2026-IoT-GDA-G4",
+   "homepage": null,
+   "language": "Java",
+   "topics": [],
+   "fork": false,
+   "archived": false,
+   "private": false,
+   "visibility": "public",
+   "mirror": false,
+   "size": 100,
+   "defaultBranch": "main",
+   "stars": 0,
+   "forks": 0,
+   "pushedAt": "2026-12-10T10:00:00Z",
+   "createdAt": "2025-01-01T00:00:00Z"
+  },
+  {
+   "id": 3,
+   "name": "cleancast",
+   "fullName": "Josefelipedev/cleancast",
+   "ownerLogin": "Josefelipedev",
+   "description": "Synthetic: <b>noise</b> removal",
+   "htmlUrl": "https://github.com/Josefelipedev/cleancast",
+   "homepage": null,
+   "language": "Rust",
+   "topics": [],
+   "fork": false,
+   "archived": false,
+   "private": false,
+   "visibility": "public",
+   "mirror": false,
+   "size": 100,
+   "defaultBranch": "main",
+   "stars": 0,
+   "forks": 0,
+   "pushedAt": "2026-12-10T10:00:00Z",
+   "createdAt": "2025-01-01T00:00:00Z"
+  },
+  {
+   "id": 4,
+   "name": "old-study",
+   "fullName": "Josefelipedev/old-study",
+   "ownerLogin": "Josefelipedev",
+   "description": null,
+   "htmlUrl": "https://github.com/Josefelipedev/old-study",
+   "homepage": null,
+   "language": "PHP",
+   "topics": [],
+   "fork": false,
+   "archived": false,
+   "private": false,
+   "visibility": "public",
+   "mirror": false,
+   "size": 100,
+   "defaultBranch": "main",
+   "stars": 0,
+   "forks": 0,
+   "pushedAt": "2023-01-01T00:00:00Z",
+   "createdAt": "2025-01-01T00:00:00Z"
+  },
+  {
+   "id": 5,
+   "name": "empty-repo",
+   "fullName": "Josefelipedev/empty-repo",
+   "ownerLogin": "Josefelipedev",
+   "description": null,
+   "htmlUrl": "https://github.com/Josefelipedev/empty-repo",
+   "homepage": null,
+   "language": "TypeScript",
+   "topics": [],
+   "fork": false,
+   "archived": false,
+   "private": false,
+   "visibility": "public",
+   "mirror": false,
+   "size": 0,
+   "defaultBranch": "main",
+   "stars": 0,
+   "forks": 0,
+   "pushedAt": "2026-12-10T10:00:00Z",
+   "createdAt": "2025-01-01T00:00:00Z"
+  },
+  {
+   "id": 6,
+   "name": "a-fork",
+   "fullName": "Josefelipedev/a-fork",
+   "ownerLogin": "Josefelipedev",
+   "description": null,
+   "htmlUrl": "https://github.com/Josefelipedev/a-fork",
+   "homepage": null,
+   "language": "TypeScript",
+   "topics": [],
+   "fork": true,
+   "archived": false,
+   "private": false,
+   "visibility": "public",
+   "mirror": false,
+   "size": 100,
+   "defaultBranch": "main",
+   "stars": 0,
+   "forks": 0,
+   "pushedAt": "2026-12-10T10:00:00Z",
+   "createdAt": "2025-01-01T00:00:00Z"
+  },
+  {
+   "id": 7,
+   "name": "archived-thing",
+   "fullName": "Josefelipedev/archived-thing",
+   "ownerLogin": "Josefelipedev",
+   "description": null,
+   "htmlUrl": "https://github.com/Josefelipedev/archived-thing",
+   "homepage": null,
+   "language": "TypeScript",
+   "topics": [],
+   "fork": false,
+   "archived": true,
+   "private": false,
+   "visibility": "public",
+   "mirror": false,
+   "size": 100,
+   "defaultBranch": "main",
+   "stars": 0,
+   "forks": 0,
+   "pushedAt": "2026-12-10T10:00:00Z",
+   "createdAt": "2025-01-01T00:00:00Z"
+  },
+  {
+   "id": 8,
+   "name": "Josefelipedev",
+   "fullName": "Josefelipedev/Josefelipedev",
+   "ownerLogin": "Josefelipedev",
+   "description": null,
+   "htmlUrl": "https://github.com/Josefelipedev/Josefelipedev",
+   "homepage": null,
+   "language": "TypeScript",
+   "topics": [],
+   "fork": false,
+   "archived": false,
+   "private": false,
+   "visibility": "public",
+   "mirror": false,
+   "size": 100,
+   "defaultBranch": "main",
+   "stars": 0,
+   "forks": 0,
+   "pushedAt": "2026-12-10T10:00:00Z",
+   "createdAt": "2025-01-01T00:00:00Z"
+  },
+  {
+   "id": 9,
+   "name": "secret-client-work",
+   "fullName": "Josefelipedev/secret-client-work",
+   "ownerLogin": "Josefelipedev",
+   "description": null,
+   "htmlUrl": "https://github.com/Josefelipedev/secret-client-work",
+   "homepage": null,
+   "language": "TypeScript",
+   "topics": [],
+   "fork": false,
+   "archived": false,
+   "private": true,
+   "visibility": "private",
+   "mirror": false,
+   "size": 100,
+   "defaultBranch": "main",
+   "stars": 0,
+   "forks": 0,
+   "pushedAt": "2026-12-10T10:00:00Z",
+   "createdAt": "2025-01-01T00:00:00Z"
+  }
+ ],
+ "commits": {
+  "Josefelipedev/mini-sentry": [
+   {
+    "sha": "a1",
+    "date": "2026-12-01T10:00:00Z",
+    "author": "Josefelipedev"
+   },
+   {
+    "sha": "a2",
+    "date": "2026-12-01T15:00:00Z",
+    "author": "Josefelipedev"
+   },
+   {
+    "sha": "a3",
+    "date": "2026-12-02T09:00:00Z",
+    "author": "Josefelipedev"
+   },
+   {
+    "sha": "x1",
+    "date": "2026-12-02T10:00:00Z",
+    "author": "someone-else"
+   },
+   {
+    "sha": "p1",
+    "date": "2026-08-01T10:00:00Z",
+    "author": "Josefelipedev"
+   },
+   {
+    "sha": "h1",
+    "date": "2026-03-01T10:00:00Z",
+    "author": "Josefelipedev"
+   }
+  ],
+  "Josefelipedev/2026-IoT-GDA-G4": [
+   {
+    "sha": "b1",
+    "date": "2026-12-01T11:00:00Z",
+    "author": "Josefelipedev"
+   },
+   {
+    "sha": "b2",
+    "date": "2026-12-02T12:00:00Z",
+    "author": "Josefelipedev"
+   },
+   {
+    "sha": "x2",
+    "date": "2026-12-03T10:00:00Z",
+    "author": "someone-else"
+   }
+  ],
+  "Josefelipedev/cleancast": [
+   {
+    "sha": "d1",
+    "date": "2026-11-03T08:00:00Z",
+    "author": "Josefelipedev"
+   }
+  ],
+  "Josefelipedev/old-study": [],
+  "Josefelipedev/a-fork": [
+   {
+    "sha": "f1",
+    "date": "2026-12-01T10:00:00Z",
+    "author": "Josefelipedev"
+   }
+  ]
+ },
+ "languages": {
+  "Josefelipedev/mini-sentry": {
+   "TypeScript": 9000,
+   "CSS": 1000
+  },
+  "Josefelipedev/2026-IoT-GDA-G4": {
+   "Java": 5000
+  },
+  "Josefelipedev/cleancast": {
+   "Rust": 4000
+  },
+  "Josefelipedev/old-study": {
+   "PHP": 1000
+  }
+ },
+ "pullRequests": [
+  {
+   "id": 11,
+   "repositoryFullName": "Josefelipedev/mini-sentry",
+   "createdAt": "2026-11-20T10:00:00Z",
+   "mergedAt": "2026-11-21T10:00:00Z"
+  },
+  {
+   "id": 12,
+   "repositoryFullName": "someone/lib",
+   "createdAt": "2026-12-05T10:00:00Z",
+   "mergedAt": null
+  }
+ ]
+}

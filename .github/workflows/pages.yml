@@ -1,0 +1,73 @@
+# Builds the public portfolio page from public GitHub data and the approved
+# site/content/portfolio.json, then publishes site/dist to GitHub Pages.
+# It never receives SSH keys, database URLs, Cloudflare credentials or a personal token.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/pages.yml']
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One publication at a time; a newer run never gets overwritten by an older one.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: Build from live public GitHub data
+        run: npm run build
+        env:
+          # Read-only token of this run, only used to raise the public API rate limit.
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: npm run check:dist
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site/dist
+      - name: Record what was built
+        run: |
+          {
+            echo "### Portfolio build"
+            echo "- Commit: \`${GITHUB_SHA}\`"
+            echo "- Built at: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "- Files: $(find dist -type f | wc -l), bytes: $(du -sb dist | cut -f1)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
