@@ -2,7 +2,7 @@
   "$schema": "./portfolio.schema.json",
   "schemaVersion": 1,
   "username": "Josefelipedev",
-  "siteUrl": "https://josefelipedev.github.io/My-Portifolio/",
+  "siteUrl": "https://portfolio.josefelipedev.com/",
   "defaultLanguage": "en",
   "profile": {
     "name": "José Felipe",

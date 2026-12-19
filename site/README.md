@@ -28,7 +28,7 @@ npm test                 # unit and build tests (synthetic data)
 npm run typecheck
 GITHUB_TOKEN=$(gh auth token) npm run build   # live public data into dist/
 npm run check:dist       # what CI runs before publishing
-npm run preview          # http://localhost:4321/My-Portifolio/
+npm run preview          # http://localhost:4321/
 npm run schema           # regenerate content/portfolio.schema.json after changing src/config.ts
 ```
 
@@ -45,6 +45,9 @@ under-counted. If the repository inventory fails, the build fails and the last g
 ## Roll back
 
 - Content: revert the commit that changed `content/portfolio.json` and merge; the page rebuilds.
+- Domain: `portfolio.josefelipedev.com` is a DNS-only CNAME to `josefelipedev.github.io` in Cloudflare,
+  set as the custom domain in Settings → Pages (HTTPS enforced). `siteUrl` in `content/portfolio.json`
+  must match it. The legacy Worker route for this name was removed; the Worker itself was kept.
 - Emergency removal: run the **Pages** workflow manually after reverting, or unpublish the site in
   Settings → Pages. A static copy may stay in caches for a while.
 
