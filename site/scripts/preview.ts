@@ -5,7 +5,7 @@ import { extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const dist = resolve(fileURLToPath(import.meta.url), '../../dist');
-const prefix = process.env.SITE_BASE_PATH ?? '/My-Portifolio/';
+const prefix = process.env.SITE_BASE_PATH ?? '/';
 const types: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.xml': 'application/xml', '.txt': 'text/plain' };
 const port = Number(process.env.PORT ?? 4321);
 
