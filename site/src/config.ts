@@ -40,6 +40,7 @@ export const portfolioConfigSchema = z
         location: localized(80).optional(),
         /** Shown as a badge at the top only when set (e.g. open to roles, remote or on site). */
         availability: localized(120).optional(),
+        developmentSince: yearMonth.optional(),
         yearsOfExperience: z.number().int().min(0).max(60).optional(),
         spokenLanguages: z
           .array(z.object({ name: localized(40), level: localized(40) }).strict())
@@ -131,6 +132,9 @@ export function parseConfig(raw: unknown): PortfolioConfig {
       .map((issue) => `  - ${issue.path.join('.') || '(root)'}: ${issue.message}`)
       .join('\n');
     throw new Error(`content/portfolio.json is invalid:\n${issues}`);
+  }
+  if (result.data.experience.some((job) => job.end !== null && job.end < job.start)) {
+    throw new Error('Experience cannot end before it starts.');
   }
   for (const featured of result.data.featured) {
     const owner = featured.repository.split('/')[0];

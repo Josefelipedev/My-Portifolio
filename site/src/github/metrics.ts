@@ -58,6 +58,7 @@ export interface ActivityModel {
   forks: number;
   commits: CommitMetrics;
   recent: RecentProject[];
+  projectDays: Record<string, number>;
   pullRequests: PullRequestMetrics;
   languages: { status: Coverage; shares: LanguageShare[] };
 }
@@ -141,11 +142,13 @@ export async function collectActivity(
   const dailyShas = new Set<string>();
   const activeRepoIds = new Set<number>();
   const recent: RecentProject[] = [];
+  const projectDays: Record<string, number> = Object.create(null);
 
   for (const { entry, commits } of perRepo) {
     if (!commits) continue;
     let last = '';
     let inWindow = 0;
+    const days = new Set<string>();
     for (const commit of commits) {
       const day = commit.date.slice(0, 10);
       if (inRange(day, window)) {
@@ -155,6 +158,7 @@ export async function collectActivity(
         }
         activeRepoIds.add(entry.repo.id);
         inWindow++;
+        days.add(day);
       } else if (inRange(day, previousWindow)) {
         previousShas.add(commit.sha);
       }
@@ -164,6 +168,7 @@ export async function collectActivity(
       }
       if (day <= window.end && day > last) last = day;
     }
+    projectDays[entry.repo.fullName.toLowerCase()] = days.size;
     if (last) {
       recent.push({ name: entry.repo.name, url: entry.repo.htmlUrl, lastCommitDate: last, commitsInWindow: inWindow });
     }
@@ -214,6 +219,7 @@ export async function collectActivity(
     forks: eligible.reduce((sum, entry) => sum + entry.repo.forks, 0),
     commits,
     recent: recent.slice(0, 5),
+    projectDays,
     pullRequests,
     languages: {
       status: !config.activity.showLanguages

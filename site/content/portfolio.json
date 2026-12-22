@@ -7,16 +7,16 @@
   "profile": {
     "name": "José Felipe",
     "role": {
-      "en": "Full-Stack Developer",
-      "pt-BR": "Desenvolvedor Full-Stack"
+      "en": "Full-stack developer",
+      "pt-BR": "Desenvolvedor full-stack"
     },
     "headline": {
-      "en": "Backend-focused full-stack developer building SaaS products, real-time systems and API integrations.",
-      "pt-BR": "Desenvolvedor full-stack com foco em back-end, criando produtos SaaS, sistemas em tempo real e integrações de API."
+      "en": "Full-stack developer in Faro, Portugal. I build SaaS products with TypeScript, Node.js, React and Python.",
+      "pt-BR": "Desenvolvedor full-stack em Faro, Portugal. Crio produtos SaaS com TypeScript, Node.js, React e Python."
     },
     "intro": {
-      "en": "I work mostly with TypeScript, Node.js, NestJS, React and Python. I moved from technical support (Linux, SSH, VoIP) to backend architecture and multi-tenant SaaS, and I am doing an MSc in Informatics Engineering at the University of the Algarve.",
-      "pt-BR": "Trabalho principalmente com TypeScript, Node.js, NestJS, React e Python. Vim do suporte técnico (Linux, SSH, VoIP) para arquitetura de back-end e SaaS multi-tenant, e faço mestrado em Engenharia Informática na Universidade do Algarve."
+      "en": "I build real-time messaging platforms, integrate APIs and design the dashboards that support teams use every day.",
+      "pt-BR": "Crio plataformas de mensagens em tempo real, integro APIs e desenvolvo os painéis que equipes de atendimento usam no dia a dia."
     },
     "location": {
       "en": "Faro, Portugal",
@@ -26,7 +26,6 @@
       "en": "Open to backend / full-stack roles · Remote or Faro / Algarve",
       "pt-BR": "Aberto a vagas de back-end / full-stack · Remoto ou Faro / Algarve"
     },
-    "yearsOfExperience": 3,
     "spokenLanguages": [
       {
         "name": {
@@ -48,19 +47,20 @@
           "pt-BR": "intermediário"
         }
       }
-    ]
+    ],
+    "developmentSince": "2023-04"
   },
   "featured": [
     {
       "repository": "Josefelipedev/mini-sentry",
       "title": "Mini Sentry",
       "role": {
-        "en": "Sole author: SDK, API and dashboard.",
-        "pt-BR": "Autor único: SDK, API e painel."
+        "en": "Solo project",
+        "pt-BR": "Projeto individual"
       },
       "summary": {
-        "en": "A TypeScript SDK captures browser errors. A Fastify API stores them in PostgreSQL for inspection in a Next.js dashboard.",
-        "pt-BR": "Um SDK em TypeScript captura erros no navegador. Uma API em Fastify os grava no PostgreSQL para análise em um painel Next.js."
+        "en": "I built a browser SDK that reports JavaScript errors to a Fastify API and a dashboard for investigating each failure.",
+        "pt-BR": "Criei um SDK que envia erros do navegador a uma API Fastify e um painel para investigar cada falha."
       },
       "stack": [
         "TypeScript",
@@ -71,14 +71,14 @@
     },
     {
       "repository": "Josefelipedev/2026-IoT-GDA-G4",
-      "title": "Gateway Device App",
+      "title": "IoT Gateway",
       "role": {
-        "en": "Group project for the MSc IoT course (group 4).",
-        "pt-BR": "Projeto em grupo da disciplina de IoT do mestrado (grupo 4)."
+        "en": "MSc team project",
+        "pt-BR": "Projeto em equipe no mestrado"
       },
       "summary": {
-        "en": "A Java gateway that receives device telemetry over MQTT and tracks system resource usage.",
-        "pt-BR": "Um gateway em Java que recebe telemetria de dispositivos via MQTT e acompanha o uso de recursos do sistema."
+        "en": "Our Java gateway receives sensor readings over MQTT and tracks system resource usage.",
+        "pt-BR": "Nosso gateway em Java recebe leituras de sensores via MQTT e acompanha o consumo de recursos do sistema."
       },
       "stack": [
         "Java",
@@ -90,12 +90,12 @@
       "repository": "Josefelipedev/cleancast",
       "title": "CleanCast",
       "role": {
-        "en": "Sole author.",
-        "pt-BR": "Autor único."
+        "en": "Solo project",
+        "pt-BR": "Projeto individual"
       },
       "summary": {
-        "en": "Noise removal and background blur for calls and streams on Linux, exposed as a virtual microphone and camera.",
-        "pt-BR": "Remoção de ruído e desfoque de fundo para chamadas e transmissões no Linux, como microfone e câmera virtuais."
+        "en": "I built a virtual microphone and camera for Linux that reduce background noise and blur the room during calls.",
+        "pt-BR": "Criei um microfone e uma câmera virtuais para Linux que reduzem o ruído e desfocam o fundo durante chamadas."
       },
       "stack": [
         "Rust",
@@ -114,8 +114,8 @@
       "start": "2026-01",
       "end": null,
       "summary": {
-        "en": "Building an AI-assisted customer messaging platform (live chat, shared inbox and CRM) end to end: NestJS microservices, a React dashboard, a Python AI engine and the infrastructure.",
-        "pt-BR": "Construo de ponta a ponta uma plataforma de atendimento com IA (chat no site, caixa compartilhada e CRM): microsserviços NestJS, painel React, motor de IA em Python e a infraestrutura."
+        "en": "I build the shared inbox, live chat and CRM that keep customer conversations in one place. I work across NestJS services, the React dashboard and a Python AI assistant.",
+        "pt-BR": "Desenvolvo a caixa de entrada compartilhada, o chat e o CRM que reúnem as conversas com clientes. Trabalho nos serviços em NestJS, no painel React e no assistente de IA em Python."
       }
     },
     {
@@ -127,21 +127,73 @@
       "start": "2026-01",
       "end": null,
       "summary": {
-        "en": "WordPress plugins, React pages, a Chrome extension and integrations with third-party platforms.",
-        "pt-BR": "Plugins WordPress, páginas React, uma extensão do Chrome e integrações com plataformas de terceiros."
+        "en": "I build WordPress plugins and React pages, connect third-party services and develop a Chrome extension.",
+        "pt-BR": "Crio plugins para WordPress e páginas em React, integro plataformas externas e desenvolvo uma extensão para o Chrome."
       }
     },
     {
       "title": {
-        "en": "From IT support to mid-level developer",
-        "pt-BR": "Do suporte técnico a desenvolvedor pleno"
+        "en": "Mid-level software developer",
+        "pt-BR": "Desenvolvedor pleno"
+      },
+      "organization": "Tallk.me",
+      "start": "2024-10",
+      "end": "2025-08",
+      "summary": {
+        "en": "I modernized parts of a communications platform and delivered features across its Node.js services and React interface.",
+        "pt-BR": "Modernizei partes de uma plataforma de comunicação e desenvolvi funcionalidades nos serviços em Node.js e na interface em React."
+      }
+    },
+    {
+      "title": {
+        "en": "Mobile developer",
+        "pt-BR": "Desenvolvedor mobile"
+      },
+      "organization": "Freelance",
+      "start": "2024-03",
+      "end": "2024-09",
+      "summary": {
+        "en": "I built Flutter apps for commerce and services, including card payments, refunds and subscriptions.",
+        "pt-BR": "Criei aplicativos em Flutter para comércio e serviços, com pagamentos por cartão, reembolsos e assinaturas."
+      }
+    },
+    {
+      "title": {
+        "en": "Junior software developer",
+        "pt-BR": "Desenvolvedor júnior"
+      },
+      "organization": "Tallk.me",
+      "start": "2023-04",
+      "end": "2024-09",
+      "summary": {
+        "en": "I moved into development and built React interfaces for a chatbot platform.",
+        "pt-BR": "Passei do suporte para o desenvolvimento e criei interfaces em React para uma plataforma de chatbots."
+      }
+    },
+    {
+      "title": {
+        "en": "IT support analyst",
+        "pt-BR": "Analista de suporte técnico"
+      },
+      "organization": "Tallk.me",
+      "start": "2022-12",
+      "end": "2023-04",
+      "summary": {
+        "en": "I diagnosed Linux and VoIP issues and supported customers remotely over SSH.",
+        "pt-BR": "Diagnostiquei problemas em Linux e VoIP e atendi clientes remotamente via SSH."
+      }
+    },
+    {
+      "title": {
+        "en": "IT support intern",
+        "pt-BR": "Estagiário de suporte técnico"
       },
       "organization": "Tallk.me",
       "start": "2022-04",
-      "end": "2025-07",
+      "end": "2022-11",
       "summary": {
-        "en": "Started in technical support with Linux, SSH and VoIP, then built React interfaces and full-stack SaaS features with Node.js.",
-        "pt-BR": "Comecei no suporte técnico com Linux, SSH e VoIP e depois desenvolvi interfaces React e funcionalidades full-stack de SaaS com Node.js."
+        "en": "I investigated incidents using logs, reproduced problems and tested fixes.",
+        "pt-BR": "Investiguei incidentes pelos logs, reproduzi problemas e testei correções."
       }
     }
   ],

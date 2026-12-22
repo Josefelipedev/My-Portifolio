@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1f5fbf"/><text x="32" y="42" font-family="system-ui,sans-serif" font-size="28" font-weight="700" text-anchor="middle" fill="#fff">JF</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+ <rect width="48" height="48" rx="13" fill="#103f33"/>
+ <g stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+  <path stroke="#f8fff8" d="M15.5 16 8 24l7.5 8M32.5 16l7.5 8-7.5 8"/>
+  <path stroke="#5bf3ae" d="M27.5 11 20 37"/>
+ </g>
+</svg>

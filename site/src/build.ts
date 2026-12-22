@@ -36,14 +36,9 @@ export async function build(options: BuildOptions): Promise<BuildResult> {
   const catalog = buildCatalog(repos, config);
   log(`catalog: ${catalog.entries.length} shown, excluded ${JSON.stringify(catalog.excluded)}`);
 
-  const missingFeatured = config.featured.filter(
-    (f) => !catalog.entries.some((e) => e.repo.fullName.toLowerCase() === f.repository.toLowerCase()),
-  );
-  if (missingFeatured.length > 0) {
-    throw new Error(
-      `Featured repositories are not public catalog entries: ${missingFeatured.map((f) => f.repository).join(', ')}`,
-    );
-  }
+  // A renamed or newly private repository disappears from the next public artifact.
+  const allowed = new Set(catalog.entries.map(({ repo }) => repo.fullName.toLowerCase()));
+  config.featured = config.featured.filter((item) => allowed.has(item.repository.toLowerCase()));
 
   const activity = await collectActivity(options.source, catalog, config, options.now, log);
   log(`commits: ${activity.commits.status}, pull requests: ${activity.pullRequests.status}, languages: ${activity.languages.status}`);

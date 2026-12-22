@@ -41,6 +41,7 @@ export class HttpGitHubSource implements GitHubSource {
   }
 
   private async request(url: string): Promise<Response> {
+    if (new URL(url).origin !== API) throw new Error('Unexpected GitHub pagination origin');
     const headers: Record<string, string> = {
       Accept: 'application/vnd.github+json',
       'X-GitHub-Api-Version': '2022-11-28',
@@ -106,8 +107,8 @@ export class HttpGitHubSource implements GitHubSource {
       topics: Array.isArray(repo.topics) ? repo.topics : [],
       fork: Boolean(repo.fork),
       archived: Boolean(repo.archived),
-      private: Boolean(repo.private),
-      visibility: repo.visibility ?? (repo.private ? 'private' : 'public'),
+      private: repo.private !== false,
+      visibility: repo.visibility ?? 'unknown',
       mirror: Boolean(repo.mirror_url),
       size: repo.size ?? 0,
       defaultBranch: repo.default_branch,

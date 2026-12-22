@@ -50,6 +50,7 @@ describe('collectActivity', () => {
     const activity = await collectActivity(new FixtureGitHubSource(d), buildCatalog(d.repos, cfg), cfg, now);
     expect(activity.commits).toMatchObject({ status: 'complete', current: 5, activeDays: 2, activeProjects: 2, previous: 0 });
     expect(activity.commits.daily?.['2026-12-01']).toBe(3);
+    expect(activity.projectDays).toEqual({ 'josefelipedev/alpha':2, 'josefelipedev/beta':2 });
     expect(activity.eligibleCount).toBe(2);
   });
 

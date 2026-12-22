@@ -1,5 +1,6 @@
 // Inspects the generated dist/ before publication: only allowed file types, and no
 // private data, credentials, internal addresses or admin surfaces in any file.
+import { createHash } from 'node:crypto';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { extname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,6 +15,7 @@ export const FORBIDDEN: { name: string; pattern: RegExp }[] = [
   { name: 'generic secret assignment', pattern: /\b(api[_-]?key|secret|password|passwd|token)\s*[:=]\s*["'][^"']{8,}/i },
   { name: 'database URL', pattern: /\b(postgres(ql)?|mysql|mongodb(\+srv)?):\/\/[^\s"'<]+/i },
   { name: 'VPN or private address', pattern: /\b(10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})\b/ },
+  { name: 'internal host', pattern: /\b(?:localhost|127\.0\.0\.1|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3})\b|\.ts\.net\b/i },
   { name: 'legacy API host', pattern: /api-portfolio\.josefelipedev\.com/i },
   { name: 'admin route', pattern: /["'(]\/(admin|api)\//i },
   { name: 'phone number', pattern: /\+\d{2,3}[\s-]?\d{2,4}[\s-]?\d{3,4}[\s-]?\d{3,4}/ },
@@ -28,6 +30,13 @@ export async function checkDist(dir: string, allowedEmails: string[] = []): Prom
       const rel = relative(dir, path);
       if ((await stat(path)).isDirectory()) {
         await walk(path);
+        continue;
+      }
+      if (rel === 'assets/inter.woff2') {
+        const font = await readFile(path);
+        total += font.length;
+        if (createHash('sha256').update(font).digest('hex') !== '3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62')
+          problems.push('Unexpected font file');
         continue;
       }
       const ext = extname(name);
