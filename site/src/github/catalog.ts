@@ -41,7 +41,7 @@ export function buildCatalog(repos: RepoSummary[], config: PortfolioConfig): Cat
     if (seenIds.has(repo.id)) continue;
     seenIds.add(repo.id);
 
-    if (repo.private || repo.visibility !== 'public' || repo.ownerLogin.toLowerCase() !== username) {
+    if (repo.private !== false || repo.visibility !== 'public' || repo.ownerLogin.toLowerCase() !== username || repo.fullName.toLowerCase() !== username + '/' + name) {
       excluded.notPublic++;
     } else if (name === username) {
       excluded.profile++;

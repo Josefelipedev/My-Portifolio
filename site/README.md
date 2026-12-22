@@ -16,7 +16,11 @@ change to `site/`, and publishes `site/dist` to GitHub Pages (`.github/workflows
 3. Open a pull request. `site-check.yml` validates it with synthetic data only.
 4. Merging to `main` publishes it.
 
-Never put private data in this file: it is public as soon as it is pushed.
+Only commit information approved for public release. The editor exports a draft of this JSON. Review the diff before committing it. Check changes to the profile, work history, links and both languages.
+
+Use one entry per position in `experience`. Set `end` to `null` for ongoing roles. The first four roles appear immediately and earlier roles are expandable. The site measures elapsed months from `profile.developmentSince` to the build month. Overlapping positions count once. Active days measure public commits and provide no estimate of hours worked.
+
+Short project summaries come from featured entries, then the bilingual captions in `src/site/summaries.ts`, then a short public description or the repository language and topics. The collector reads public metadata only. A successful inventory removes any featured repository that is no longer public. Changes to `src/config.ts` require `npm run schema` and an equivalent update to the private editor validator.
 The email address only appears on the page if `links.email` is set.
 
 ## Commands

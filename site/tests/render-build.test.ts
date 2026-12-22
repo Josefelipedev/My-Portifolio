@@ -2,6 +2,7 @@ import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { careerLength } from '../src/site/render.js';
 import { build } from '../src/build.js';
 import { FixtureGitHubSource } from '../src/github/fixture-source.js';
 import { checkDist } from '../scripts/check-dist.js';
@@ -15,14 +16,31 @@ async function buildFixture(mutate: (data: ReturnType<typeof fixtureData>) => vo
   mutate(data);
   const outDir = await mkdtemp(join(tmpdir(), 'site-'));
   const result = await build({ configPath: cfgPath, outDir, source: new FixtureGitHubSource(data), now });
-  return { outDir, result, en: await readFile(join(outDir, 'index.html'), 'utf8'), pt: await readFile(join(outDir, 'pt-BR/index.html'), 'utf8') };
+  return {
+    outDir,
+    result,
+    en: await readFile(join(outDir, 'index.html'), 'utf8'),
+    pt: await readFile(join(outDir, 'pt-BR/index.html'), 'utf8'),
+  };
 }
 
 describe('build', () => {
   it('writes both languages, assets and nothing private', async () => {
     const { outDir, result, en, pt } = await buildFixture();
     expect(result.files.sort()).toEqual(
-      ['.nojekyll', '404.html', 'assets/icon.svg', 'assets/site.css', 'assets/site.js', 'index.html', 'pt-BR/index.html', 'robots.txt', 'sitemap.xml'].sort(),
+      [
+        '.nojekyll',
+        '404.html',
+        'assets/icon.svg',
+        'assets/inter.woff2',
+        'assets/inter-license.txt',
+        'assets/site.css',
+        'assets/site.js',
+        'index.html',
+        'pt-BR/index.html',
+        'robots.txt',
+        'sitemap.xml',
+      ].sort(),
     );
     expect(en).toContain('<html lang="en">');
     expect(pt).toContain('<html lang="pt-BR">');
@@ -34,7 +52,8 @@ describe('build', () => {
 
   it('escapes third-party repository text', async () => {
     const { en } = await buildFixture((data) => {
-      data.repos.find((r) => r.name === "old-study")!.description = '<script>alert(1)</script><img src=x onerror=alert(1)>';
+      data.repos.find((r) => r.name === 'old-study')!.description =
+        '<script>alert(1)</script><img src=x onerror=alert(1)>';
     });
     expect(en).not.toContain('<script>alert');
     expect(en).not.toContain('<img src=x');
@@ -51,17 +70,23 @@ describe('build', () => {
   });
 
   it('refuses to publish when the inventory fails or comes back empty', async () => {
-    await expect(buildFixture((data) => { data.repos = []; })).rejects.toThrow(/no repositories/);
-  });
-
-  it('refuses to publish a featured repository that is no longer public', async () => {
     await expect(
       buildFixture((data) => {
-        const target = data.repos.find((r) => r.name === 'cleancast')!;
-        target.private = true;
-        target.visibility = 'private';
+        data.repos = [];
       }),
-    ).rejects.toThrow(/cleancast/);
+    ).rejects.toThrow(/no repositories/);
+  });
+
+  it('removes previously featured work when it becomes private, in both languages', async () => {
+    const { en, pt } = await buildFixture((data) => {
+      const target = data.repos.find((r) => r.name === 'cleancast')!;
+      target.private = true;
+      target.visibility = 'private';
+    });
+    for (const page of [en, pt]) {
+      expect(page.toLowerCase()).not.toContain('cleancast');
+      expect(page).toContain('Mini Sentry');
+    }
   });
 
   it('shows the contact email only when the config approves one', async () => {
@@ -101,7 +126,10 @@ describe('build', () => {
 describe('checkDist', () => {
   it('flags credentials, internal addresses, legacy hosts and unapproved emails', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'dist-'));
-    await writeFile(join(dir, 'index.html'), 'ghp_abcdefghijklmnopqrstuvwxyz0123 10.66.66.1 https://api-portfolio.josefelipedev.com x@y.com');
+    await writeFile(
+      join(dir, 'index.html'),
+      'ghp_' + 'a'.repeat(30) + ' 10.66.66.1 https://api-portfolio.josefelipedev.com x@y.com',
+    );
     await writeFile(join(dir, 'data.json'), '{}');
     const problems = await checkDist(dir);
     expect(problems.join('\n')).toMatch(/GitHub token/);
@@ -110,4 +138,20 @@ describe('checkDist', () => {
     expect(problems.join('\n')).toMatch(/unapproved email/);
     expect(problems.join('\n')).toMatch(/data.json: file type not allowed/);
   });
+});
+
+it('counts calendar months from the first development role without double-counting concurrent jobs', () => {
+  expect(careerLength('2023-04', '2026-12-22', 'pt-BR')).toBe('3 anos 8 meses');
+  expect(careerLength('2023-04', '2024-04-04', 'en')).toBe('1 yr');
+  expect(careerLength('2023-12', '2024-01-02', 'pt-BR')).toBe('1 mês');
+});
+it('shows current employment and keeps activity controls independent', async () => {
+  const { en, pt } = await buildFixture();
+  for (const page of [en, pt]) {
+    expect(page).toContain('Angry Ventures');
+    expect(page).toContain('Freelance');
+    expect(page.match(/<h3>Tallk.me<\/h3>/g)).toHaveLength(4);
+    expect(page).toContain('class="calendar"');
+    expect(page).not.toContain('2026-08</time>');
+  }
 });
