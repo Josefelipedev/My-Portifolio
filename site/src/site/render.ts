@@ -123,7 +123,9 @@ function header(config: PortfolioConfig, lang: Language, t: Translate, root: str
 
 export function careerLength(since: string, asOf: string, lang: Language): string {
   const month = (s: string) => Number(s.slice(0, 4)) * 12 + Number(s.slice(5, 7));
-  const elapsed = Math.max(0, month(asOf) - month(since));
+  // The account has an exact date. Employment dates are only known to the month.
+  const partial = since.length === 10 && Number(asOf.slice(8, 10)) < Number(since.slice(8, 10));
+  const elapsed = Math.max(0, month(asOf) - month(since) - Number(partial));
   const years = Math.floor(elapsed / 12),
     months = elapsed % 12;
   const en = lang === 'en';
@@ -140,14 +142,17 @@ function hero(config: PortfolioConfig, lang: Language, t: Translate, activity: A
   const en = lang === 'en',
     p = config.profile,
     { commits, window } = activity;
-  const since = p.developmentSince;
+  const since = p.githubSince ?? p.developmentSince;
+  const sinceLabel = p.githubSince
+    ? (en ? 'On GitHub since ' : 'No GitHub desde ') + formatDay(p.githubSince, lang)
+    : en ? 'Since my first developer role' : 'Desde o início como desenvolvedor';
   const badge = p.availability?.[lang].split(' · ')[0];
   const metrics = [
     ...(since
       ? [
           [
             careerLength(since, activity.collectedAt, lang),
-            en ? 'Since my first developer role' : 'Desde o início como desenvolvedor',
+            sinceLabel,
           ],
         ]
       : []),
@@ -241,9 +246,14 @@ function period(start: string, end: string | null, lang: Language, ongoing: stri
 
 function experienceSection(config: PortfolioConfig, lang: Language, t: Translate): Markup {
   if (config.experience.length === 0 && config.education.length === 0) return html``;
+  const start = config.profile.developmentSince;
+  const intro = start && config.profile.githubSince
+    ? (lang === 'en' ? 'My first developer role began in ' : 'Comecei a trabalhar como desenvolvedor em ') +
+      new Intl.DateTimeFormat(lang, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(start + '-01T00:00:00Z')) + '.'
+    : undefined;
   return html`<section id="experience" class="section" aria-labelledby="experience-title">
     <div class="wrap">
-      ${sectionHead('experience', t('experience.title'))}
+      ${sectionHead('experience', t('experience.title'), intro)}
       <div class="experience-grid">
         <div>
           ${[config.experience.slice(0, 4), config.experience.slice(4)].map((items, i) => {

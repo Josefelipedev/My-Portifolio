@@ -40,6 +40,7 @@ export const portfolioConfigSchema = z
         location: localized(80).optional(),
         /** Shown as a badge at the top only when set (e.g. open to roles, remote or on site). */
         availability: localized(120).optional(),
+        githubSince: z.iso.date().optional(),
         developmentSince: yearMonth.optional(),
         yearsOfExperience: z.number().int().min(0).max(60).optional(),
         spokenLanguages: z

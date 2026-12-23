@@ -155,3 +155,15 @@ it('shows current employment and keeps activity controls independent', async () 
     expect(page).not.toContain('2026-08</time>');
   }
 });
+
+it('counts full months on GitHub separately from professional employment in both languages', async () => {
+  expect(careerLength('2021-03-18', '2026-12-17T23:59:59Z', 'pt-BR')).toBe('5 anos 8 meses');
+  expect(careerLength('2021-03-18', '2026-12-18T00:00:00Z', 'en')).toBe('5 yrs 9 mos');
+  const { en, pt } = await buildFixture();
+  expect(pt).toContain('No GitHub desde 18 de mar. de 2021');
+  expect(pt).toContain('5 anos 9 meses');
+  expect(pt).toContain('Comecei a trabalhar como desenvolvedor em abril de 2023.');
+  expect(en).toContain('On GitHub since Mar 18, 2021');
+  expect(en).toContain('5 yrs 9 mos');
+  expect(en).toContain('My first developer role began in April 2023.');
+});
