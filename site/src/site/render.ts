@@ -144,18 +144,11 @@ function hero(config: PortfolioConfig, lang: Language, t: Translate, activity: A
     { commits, window } = activity;
   const since = p.githubSince ?? p.developmentSince;
   const sinceLabel = p.githubSince
-    ? (en ? 'On GitHub since ' : 'No GitHub desde ') + formatDay(p.githubSince, lang)
-    : en ? 'Since my first developer role' : 'Desde o início como desenvolvedor';
+    ? (en ? 'Developer journey' : 'Jornada como desenvolvedor')
+    : (en ? 'Since my first developer role' : 'Desde o início como desenvolvedor');
   const badge = p.availability?.[lang].split(' · ')[0];
   const metrics = [
-    ...(since
-      ? [
-          [
-            careerLength(since, activity.collectedAt, lang),
-            sinceLabel,
-          ],
-        ]
-      : []),
+    ...(since ? [[careerLength(since, activity.collectedAt, lang), sinceLabel]] : []),
     [formatNumber(activity.catalogCount, lang), en ? 'Public projects' : 'Projetos públicos'],
     ...(commits.current === null || commits.activeDays === null
       ? []
