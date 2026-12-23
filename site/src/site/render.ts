@@ -239,14 +239,9 @@ function period(start: string, end: string | null, lang: Language, ongoing: stri
 
 function experienceSection(config: PortfolioConfig, lang: Language, t: Translate): Markup {
   if (config.experience.length === 0 && config.education.length === 0) return html``;
-  const start = config.profile.developmentSince;
-  const intro = start && config.profile.githubSince
-    ? (lang === 'en' ? 'My first developer role began in ' : 'Comecei a trabalhar como desenvolvedor em ') +
-      new Intl.DateTimeFormat(lang, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(start + '-01T00:00:00Z')) + '.'
-    : undefined;
   return html`<section id="experience" class="section" aria-labelledby="experience-title">
     <div class="wrap">
-      ${sectionHead('experience', t('experience.title'), intro)}
+      ${sectionHead('experience', t('experience.title'))}
       <div class="experience-grid">
         <div>
           ${[config.experience.slice(0, 4), config.experience.slice(4)].map((items, i) => {

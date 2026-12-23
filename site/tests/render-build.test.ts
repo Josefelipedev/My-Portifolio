@@ -156,7 +156,7 @@ it('shows current employment and keeps activity controls independent', async () 
   }
 });
 
-it('shows elapsed months without publishing the GitHub signup date and keeps employment separate', async () => {
+it('shows elapsed months without publishing the GitHub signup date', async () => {
   expect(careerLength('2021-03-18', '2026-12-17T23:59:59Z', 'pt-BR')).toBe('5 anos 8 meses');
   expect(careerLength('2021-03-18', '2026-12-18T00:00:00Z', 'en')).toBe('5 yrs 9 mos');
   const { en, pt } = await buildFixture();
@@ -164,11 +164,19 @@ it('shows elapsed months without publishing the GitHub signup date and keeps emp
   expect(pt).not.toContain('No GitHub desde');
   expect(pt).not.toContain('18 de mar. de 2021');
   expect(pt).toContain('5 anos 9 meses');
-  expect(pt).toContain('Comecei a trabalhar como desenvolvedor em abril de 2023.');
   expect(en).toContain('Developer journey');
   expect(en).not.toContain('On GitHub since');
   expect(en).not.toContain('Mar 18, 2021');
   for (const page of [pt, en]) expect(page).not.toContain('2021-03-18');
   expect(en).toContain('5 yrs 9 mos');
-  expect(en).toContain('My first developer role began in April 2023.');
+});
+
+it('keeps dates on individual roles without repeating the start date above the timeline', async () => {
+  const { en, pt } = await buildFixture();
+  expect(pt).not.toContain('Comecei a trabalhar como desenvolvedor');
+  expect(en).not.toContain('My first developer role began');
+  for (const page of [pt, en]) {
+    expect(page).toMatch(/id="experience-title">[^<]+<\/h2>\s*<\/div>\s*<div class="experience-grid">/);
+    expect(page).toContain('<time datetime="2023-04">');
+  }
 });
