@@ -15,39 +15,66 @@
     });
   }
 
+  // Static art is the default. Each preview plays only on its first appearance.
+  if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.18 },
+    );
+    document.querySelectorAll('.art').forEach(function (art) {
+      observer.observe(art);
+    });
+  }
+
+  var catalog = document.querySelector('details#projects');
+  function openCatalog() {
+    if (catalog && location.hash === '#projects') catalog.open = true;
+  }
+  openCatalog();
+  window.addEventListener('hashchange', openCatalog);
+
   var form = document.querySelector('[data-filters]');
   if (!form) return;
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.project'));
+  var cards = document.querySelectorAll('.project');
   var count = document.querySelector('[data-count]');
-  var empty = document.querySelector('[data-empty]');
-  var template = count ? count.getAttribute('data-template') : '';
-  var more = document.querySelector('[data-more]');
   form.hidden = false;
   form.addEventListener('submit', function (event) {
     event.preventDefault();
   });
 
+  function normalize(value) {
+    return value
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase();
+  }
+
   function apply() {
-    var q = form.q.value.trim().toLowerCase();
+    var q = normalize(form.q.value.trim());
     var language = form.language.value;
     var category = form.category.value;
     var shown = 0;
-    // While filtering, every project is a candidate: open the "show all" list.
-    if (more) {
-      more.open = Boolean(q || language || category);
-      more.querySelector('summary').hidden = more.open;
-    }
     cards.forEach(function (card) {
       var match =
-        (!q || card.getAttribute('data-search').indexOf(q) !== -1) &&
-        (!language || card.getAttribute('data-language') === language) &&
-        (!category || card.getAttribute('data-category') === category);
+        (!q || normalize(card.dataset.search).includes(q)) &&
+        (!language || card.dataset.language === language) &&
+        (!category || card.dataset.category === category);
       card.hidden = !match;
       if (match) shown++;
     });
-    if (count) count.textContent = template.replace('{count}', String(shown));
-    if (empty) empty.hidden = shown !== 0;
+    if (!q && !language && !category) count.textContent = '';
+    else if (!shown) count.textContent = count.dataset.none;
+    else if (shown === 1) count.textContent = count.dataset.single;
+    else count.textContent = count.dataset.template.replace('{count}', String(shown));
   }
+
   form.addEventListener('input', apply);
   form.addEventListener('change', apply);
+  apply();
 })();

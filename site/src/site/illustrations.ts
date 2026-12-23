@@ -1,3 +1,4 @@
+import type { Language } from '../config.js';
 import { html, type Markup } from './html.js';
 
 const plate = 'M-158 -10 L-22 -80 Q0 -91 22 -80 L158 -10 Q178 0 158 10 L22 80 Q0 91 -22 80 L-158 10 Q-178 0 -158 -10 Z';
@@ -5,7 +6,7 @@ const rim =
   'M-168 0 Q-168 5 -158 10 L-22 80 Q0 91 22 80 L158 10 Q168 5 168 0 V27 Q168 32 158 37 L22 107 Q0 118 -22 107 L-158 37 Q-168 32 -168 27 Z';
 
 function layer(y: number, tone: string, top: Markup) {
-  return html`<g transform="translate(296 ${y})">
+  return html`<g class="stack-layer layer-${tone}" transform="translate(296 ${y})">
     <path d="${rim}" fill="url(#${tone}-edge)" stroke="#123f37" stroke-width="1.5" />
     <path d="${plate}" fill="url(#${tone})" stroke="#123f37" stroke-width="1.5" />
     <path d="${plate}" transform="scale(.947)" fill="none" stroke="#e2fff4" stroke-opacity=".65" />
@@ -24,6 +25,7 @@ function layer(y: number, tone: string, top: Markup) {
 
 function cube(x: number, y: number, scale: number, active = false) {
   return html`<g
+    class="node"
     transform="translate(${x} ${y}) scale(${scale})"
     stroke="#164e43"
     stroke-width="1.5"
@@ -36,7 +38,7 @@ function cube(x: number, y: number, scale: number, active = false) {
 }
 
 /** All the drawing geometry is local. Labels never come from repository text. */
-export function stackArt() {
+export function stackArt(lang: Language) {
   return html`<svg class="stack-art" aria-hidden="true" focusable="false" viewBox="0 0 594 468" fill="none">
     <defs>
       <linearGradient id="forest" x2="1" y2="1">
@@ -87,6 +89,7 @@ export function stackArt() {
         d="M158 328 84 290v-49l-47-24m186 144-60 31-53-27m279-11 60 31 76-39v-46l36-19M433 210l67-35v-44l45-23M164 151 97 116v-29l-43-22M302 102l101-52 32 16"
       />
       <path
+        class="circuit"
         d="M102 164 180 204M64 313l66 34 85-44M345 394l76 39 64-33m-49-133 121-62M246 74l-60-31"
         stroke-dasharray="4 5"
       />
@@ -128,6 +131,8 @@ export function stackArt() {
       127,
       'jade',
       html`<path
+          class="code-mark"
+          pathLength="1"
           d="M-47 -17l-26 17 26 17M47 -17l26 17-26 17M22 -32l-44 64"
           stroke="#f4fff7"
           stroke-width="11"
@@ -152,7 +157,7 @@ export function stackArt() {
     <g fill="#174c3e" font-size="12" font-weight="600" font-family="monospace" letter-spacing="1.1">
       <text x="442" y="68">UI</text>
       <text x="64" y="215">API</text>
-      <text x="469" y="358">DATA</text>
+      <text x="469" y="358">${lang === 'en' ? 'DATA' : 'DADOS'}</text>
     </g>
   </svg>`;
 }
@@ -170,17 +175,19 @@ export function previewArt(repo: string) {
         d="M0 115h48l12-16 8 16h31l13-21 7 21 24-1 16-40 12 61 19-98 17 79h27l13-24 13 24h100v56H0Z"
       />
       <path
+        class="trace-line"
+        pathLength="1"
         d="M0 115h48l12-16 8 16h31l13-21 7 21 24-1 16-40 12 61 19-98 17 79h27l13-24 13 24h100"
         fill="none"
         stroke="#73f5bd"
         stroke-width="2.8"
         stroke-linejoin="round"
       />
-      <circle cx="190" cy="37" r="14" fill="#6bf7ba" opacity=".27" />
+      <circle class="peak" cx="190" cy="37" r="14" fill="#6bf7ba" opacity=".27" />
       <circle cx="190" cy="37" r="5" fill="#c6ffeb" />
       <path d="M190 37h33" stroke="#c6ffeb" stroke-dasharray="3 3" />
       <rect x="223" y="24" rx="6" width="81" height="26" fill="#c6ffeb" />
-      <text x="232" y="41" font-family="monospace" font-size="12" font-weight="bold" fill="#103f33">Error 500</text>
+      <text x="235" y="41" font-family="monospace" font-size="12" font-weight="bold" fill="#103f33">HTTP 500</text>
     </svg>`;
   if (name === 'cleancast')
     return html`<svg viewBox="0 0 360 172" class="sound" aria-hidden="true">
@@ -191,6 +198,7 @@ export function previewArt(repo: string) {
             Math.pow(Math.sin(i * 0.27), 2) * (0.6 + 0.4 * Math.sin(i * 2.7)) * Math.sin((i * Math.PI) / 60) * 62,
           );
         return html`<path
+          class="sample"
           d="M${i * 6} ${86 - h}v${2 * h}"
           stroke="${i < 31 ? '#213f3d' : '#068660'}"
           stroke-linecap="round"
@@ -202,12 +210,17 @@ export function previewArt(repo: string) {
     </svg>`;
   return html`<svg viewBox="0 0 360 172" class="network" aria-hidden="true" fill="none">
     <g stroke="#55789d" stroke-width="1.6">
-      <path d="m-20 126 86-44 80 40 122-61 106 54M-10 38l94 48 94-48 103 52 100-50" stroke-dasharray="5 4" />
+      <path
+        class="circuit"
+        d="m-20 126 86-44 80 40 122-61 106 54M-10 38l94 48 94-48 103 52 100-50"
+        stroke-dasharray="5 4"
+      />
       <path d="m36 139 142-72 146 74M179 67v83" />
     </g>
     ${cube(178, 51, 1.8, true)}${cube(78, 100, 0.88)}${cube(276, 100, 0.88)}${cube(178, 132, 0.65)}
     <g stroke="#173d52" stroke-width="2.5" stroke-linecap="round">
-      <path d="M167 35q11-10 22 0m-28-7q17-15 34 0" />
+      <path class="signal" d="M167 35q11-10 22 0" />
+      <path class="signal" d="M161 28q17-15 34 0" />
       <circle cx="178" cy="41" r="1" />
     </g>
   </svg>`;

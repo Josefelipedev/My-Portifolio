@@ -1,10 +1,10 @@
 import { previewArt, stackArt } from './illustrations.js';
-import { describe } from './summaries.js';
+import { projectInfo } from './summaries.js';
 import type { Language, PortfolioConfig } from '../config.js';
 import type { Catalog, CatalogEntry } from '../github/catalog.js';
-import type { ActivityModel, Coverage } from '../github/metrics.js';
+import type { ActivityModel } from '../github/metrics.js';
 import { html, safeUrl, type Markup } from './html.js';
-import { formatCollected, formatDay, formatMonth, formatNumber, translator, type Translate } from './i18n.js';
+import { formatDay, formatMonth, formatNumber, translator, type Translate } from './i18n.js';
 import { icons } from './icons.js';
 
 export interface PageInput {
@@ -16,9 +16,6 @@ export interface PageInput {
 
 /** Path of each language's page, relative to the site root. */
 export const LANGUAGE_PATHS: Record<Language, string> = { en: '', 'pt-BR': 'pt-BR/' };
-
-/** Catalog cards shown before the "show all" disclosure. */
-const CATALOG_PREVIEW = 6;
 
 export function renderPage({ config, catalog, activity, lang }: PageInput): string {
   const t = translator(lang);
@@ -55,17 +52,13 @@ export function renderPage({ config, catalog, activity, lang }: PageInput): stri
         <a class="skip" href="#main">${t('nav.skip')}</a>
         ${header(config, lang, t, root)}
         <main id="main">
-          ${hero(config, lang, t, activity)} ${featured(config, lang, t, activity)}
-          ${experienceSection(config, lang, t)} ${skillsSection(config, lang, t)}
-          ${activitySection(activity, lang, t, config.activity.showCalendar)}
-          ${projectsSection(config, catalog, lang, t)} ${contactSection(config, lang, t)}
+          ${hero(config, lang, t, activity)} ${experienceSection(config, lang, t)}
+          ${projectsSection(config, catalog, lang, t)} ${activitySection(activity, lang, t, config)}
+          ${contactSection(config, t)}
         </main>
         <footer class="footer">
           <div class="wrap footer-inner">
-            <p>
-              © ${new Date(activity.collectedAt).getUTCFullYear()} ${config.profile.name} ·
-              ${t('footer.updated', { date: formatCollected(activity.collectedAt, lang) })} ${t('footer.source')}
-            </p>
+            <p>© ${new Date(activity.collectedAt).getUTCFullYear()} ${config.profile.name}</p>
             <a href="#top">${t('footer.top')}</a>
           </div>
         </footer>
@@ -94,9 +87,9 @@ function header(config: PortfolioConfig, lang: Language, t: Translate, root: str
         ><img src="${root}assets/icon.svg" width="38" height="38" alt="" />${config.profile.name}</a
       >
       <nav class="sections" aria-label="${t('nav.label')}">
-        <a href="#work">${t('nav.work')}</a>
         <a href="#experience">${t('nav.experience')}</a>
-        <a href="#skills">${t('nav.skills')}</a>
+        ${config.skills.length ? html`<a href="#skills">${t('nav.skills')}</a>` : ''}
+        <a href="#work">${t('nav.work')}</a>
         <a href="#activity">${t('nav.activity')}</a>
       </nav>
       <div class="controls">
@@ -109,13 +102,13 @@ function header(config: PortfolioConfig, lang: Language, t: Translate, root: str
                   data-lang-switch
                   hreflang="${alt}"
                   lang="${alt}"
-                  aria-label="${alt === 'en' ? 'English' : 'Português'}"
+                  aria-label="${label} · ${alt === 'en' ? 'English' : 'Português'}"
                   href="${alt === 'en' ? '../' : 'pt-BR/'}"
                   >${label}</a
                 >`;
           })}
         </div>
-        <a class="button compact" href="#contact">${t('nav.contact')} ${icons.external}</a>
+        <a class="button compact" href="#contact">${t('nav.contact')} ${icons.arrowDown}</a>
       </div>
     </div>
   </header>`;
@@ -135,34 +128,27 @@ export function careerLength(since: string, asOf: string, lang: Language): strin
     months || years === 0 ? unit(months, en ? 'mo' : 'mês', en ? 'mos' : 'meses') : '',
   ]
     .filter(Boolean)
-    .join(' ');
+    .join(en ? ' ' : ' e ');
 }
 
 function hero(config: PortfolioConfig, lang: Language, t: Translate, activity: ActivityModel) {
-  const en = lang === 'en',
-    p = config.profile,
-    { commits, window } = activity;
+  const p = config.profile;
+  const { commits, window } = activity;
   const since = p.githubSince ?? p.developmentSince;
-  const sinceLabel = p.githubSince
-    ? (en ? 'Developer journey' : 'Jornada como desenvolvedor')
-    : (en ? 'Since my first developer role' : 'Desde o início como desenvolvedor');
-  const badge = p.availability?.[lang].split(' · ')[0];
+  const sinceLabel = t('overview.journey');
+  const badge = p.availability?.[lang];
   const metrics = [
     ...(since ? [[careerLength(since, activity.collectedAt, lang), sinceLabel]] : []),
-    [formatNumber(activity.catalogCount, lang), en ? 'Public projects' : 'Projetos públicos'],
-    ...(commits.current === null || commits.activeDays === null
-      ? []
-      : [
-          [
-            formatNumber(commits.current, lang),
-            en ? `Commits in ${window.days} days` : `Commits em ${window.days} dias`,
-          ],
-          [
-            formatNumber(commits.activeDays, lang),
-            en ? `Days with commits in ${window.days} days` : `Dias com commits em ${window.days} dias`,
-          ],
-        ]),
+    [formatNumber(activity.catalogCount, lang), t('overview.projects')],
   ];
+  if (commits.current !== null && commits.activeProjects !== null) {
+    const projects = commits.activeProjects;
+    const label =
+      projects === 0
+        ? t('overview.period', { days: window.days })
+        : t(projects === 1 ? 'overview.one' : 'overview.many', { count: projects, days: window.days });
+    metrics.push([`${formatNumber(commits.current, lang)} ${commits.current === 1 ? 'commit' : 'commits'}`, label]);
+  }
   return html`<div class="wrap">
     <div class="hero">
       <div class="hero-copy">
@@ -179,7 +165,7 @@ function hero(config: PortfolioConfig, lang: Language, t: Translate, activity: A
           <a class="social" aria-label="GitHub" href="${config.links.github}">${icons.github}</a>
         </div>
       </div>
-      <div class="hero-visual">${stackArt()}</div>
+      <div class="hero-visual">${stackArt(lang)}</div>
     </div>
     <dl class="overview">
       ${metrics.map(
@@ -193,43 +179,28 @@ function hero(config: PortfolioConfig, lang: Language, t: Translate, activity: A
   </div>`;
 }
 
-function sectionHead(id: string, title: string, intro?: string): Markup {
-  return html`<div class="section-head">
-    <h2 id="${id}-title">${title}</h2>
-    ${intro ? html`<p>${intro}</p>` : ''}
-  </div>`;
-}
-
-function featured(config: PortfolioConfig, lang: Language, t: Translate, activity: ActivityModel) {
+function featured(config: PortfolioConfig, lang: Language, t: Translate): Markup {
   if (!config.featured.length) return html``;
-  return html`<section class="section wrap" id="work" aria-labelledby="work-title">
-    <div class="split-title">
-      <h2 id="work-title">${t('work.title')}</h2>
-      <a href="#projects" class="text-link"
-        >${lang === 'en' ? 'All projects' : 'Todos os projetos'} (${activity.catalogCount}) ${icons.arrowDown}</a
-      >
-    </div>
-    <div class="featured">
-      ${config.featured.map((f) => {
-        const days = activity.projectDays[f.repository.toLowerCase()];
-        const window = activity.window.days;
-        return html`<article class="feature">
+  return html`<div class="featured">
+    ${config.featured.map(
+      (f) =>
+        html`<article class="feature">
           <div class="art">${previewArt(f.repository)}</div>
           <div class="feature-body">
             <p class="caption">${f.role[lang]}</p>
             <h3>${f.title}</h3>
             <p class="summary">${f.summary[lang]}</p>
             <p class="chips">${f.stack.map((name) => html`<span>${name}</span>`)}</p>
-            ${days ? html`<p class="activity-note">${lang === 'en' ? `${days} active ${days === 1 ? 'day' : 'days'} in the last ${window} days` : `${days} ${days === 1 ? 'dia ativo' : 'dias ativos'} nos últimos ${window} dias`}</p>` : ''}
             <div class="feature-links">
-              <a class="text-link" href="https://github.com/${f.repository}">${t('work.code')} ${icons.external}</a>
-              ${f.demoUrl ? html`<a class="text-link" href="${f.demoUrl}">${t('work.demo')} ${icons.external}</a>` : ''}
+              <a class="text-link" href="https://github.com/${f.repository}" aria-label="${t('work.code')} · ${f.title}"
+                >${t('work.code')} ${icons.external}</a
+              >
+              ${f.demoUrl ? html`<a class="text-link" href="${f.demoUrl}" aria-label="${t('work.demo')} · ${f.title}">${t('work.demo')} ${icons.external}</a>` : ''}
             </div>
           </div>
-        </article>`;
-      })}
-    </div>
-  </section>`;
+        </article>`,
+    )}
+  </div>`;
 }
 
 function period(start: string, end: string | null, lang: Language, ongoing: string): Markup {
@@ -238,41 +209,75 @@ function period(start: string, end: string | null, lang: Language, ongoing: stri
 }
 
 function experienceSection(config: PortfolioConfig, lang: Language, t: Translate): Markup {
-  if (config.experience.length === 0 && config.education.length === 0) return html``;
+  // Preserve the configured order of employers and roles, even when jobs overlap.
+  const employers = new Map<string, PortfolioConfig['experience']>();
+  for (const role of config.experience) {
+    const roles = employers.get(role.organization) ?? [];
+    roles.push(role);
+    employers.set(role.organization, roles);
+  }
   return html`<section id="experience" class="section" aria-labelledby="experience-title">
     <div class="wrap">
-      ${sectionHead('experience', t('experience.title'))}
+      <div class="section-head"><h2 id="experience-title">${t('experience.title')}</h2></div>
       <div class="experience-grid">
-        <div>
-          ${[config.experience.slice(0, 4), config.experience.slice(4)].map((items, i) => {
-            const list = html`<ol class="timeline" start="${i * 4 + 1}">
-              ${items.map(
-                (item) =>
-                  html`<li class="job">
-                    <p class="when">${period(item.start, item.end, lang, t('experience.present'))}</p>
-                    <h3>${item.organization}</h3>
-                    <p class="job-role">${item.title[lang]}</p>
-                    <p>${item.summary[lang]}</p>
-                  </li>`,
-              )}
-            </ol>`;
-            return i === 0
-              ? list
-              : items.length
-                ? html`<details class="earlier">
-                    <summary>${lang === 'en' ? 'Earlier roles' : 'Experiências anteriores'} (${items.length})</summary>
-                    ${list}
-                  </details>`
-                : '';
+        <ol class="timeline">
+          ${Array.from(employers, ([organization, roles]) => {
+            const latest = roles[0]!;
+            const previous = roles.slice(1);
+            return html`<li class="job">
+              <p class="when">${period(latest.start, latest.end, lang, t('experience.present'))}</p>
+              <h3>${organization}</h3>
+              <p class="job-role">${latest.title[lang]}</p>
+              <p>${latest.summary[lang]}</p>
+              ${
+                previous.length
+                  ? html`<details class="earlier">
+                      <summary>
+                        ${t(previous.length === 1 ? 'earlier.one' : 'earlier.many', { count: previous.length })}
+                      </summary>
+                      <ol class="prior-roles">
+                        ${previous.map(
+                          (role) =>
+                            html`<li class="job">
+                              <p class="when">${period(role.start, role.end, lang, t('experience.present'))}</p>
+                              <h4 class="job-role">${role.title[lang]}</h4>
+                              <p>${role.summary[lang]}</p>
+                            </li>`,
+                        )}
+                      </ol>
+                    </details>`
+                  : ''
+              }
+            </li>`;
           })}
-        </div>
+        </ol>
         <aside class="side">
-          <div class="card">
-            <h3 class="with-icon">${icons.globe}${t('hero.languages')}</h3>
-            <ul class="plain">
-              ${config.profile.spokenLanguages.map((l) => html`<li><strong>${l.name[lang]}</strong> · ${l.level[lang]}</li>`)}
-            </ul>
-          </div>
+          ${
+            config.skills.length
+              ? html`<div class="card" id="skills">
+                  <h3 class="with-icon">${icons.briefcase}${t('skills.title')}</h3>
+                  <dl class="skill-groups">
+                    ${config.skills.map(
+                      (group) =>
+                        html`<div>
+                          <dt>${group.category[lang]}</dt>
+                          <dd>${group.items.join(', ')}</dd>
+                        </div>`,
+                    )}
+                  </dl>
+                </div>`
+              : ''
+          }
+          ${
+            config.profile.spokenLanguages.length
+              ? html`<div class="card">
+                  <h3 class="with-icon">${icons.globe}${t('hero.languages')}</h3>
+                  <ul class="plain">
+                    ${config.profile.spokenLanguages.map((l) => html`<li><strong>${l.name[lang]}</strong> · ${l.level[lang]}</li>`)}
+                  </ul>
+                </div>`
+              : ''
+          }
           ${
             config.education.length
               ? html`<div class="card">
@@ -292,8 +297,8 @@ function experienceSection(config: PortfolioConfig, lang: Language, t: Translate
           }
           ${
             config.certifications.length
-              ? html`<div class="card">
-                  <h3 class="with-icon">${icons.award}${t('experience.certificationsTitle')}</h3>
+              ? html`<details class="card training">
+                  <summary>${t('experience.certificationsTitle')} (${config.certifications.length})</summary>
                   <ul class="plain">
                     ${config.certifications.map(
                       (c) =>
@@ -304,7 +309,7 @@ function experienceSection(config: PortfolioConfig, lang: Language, t: Translate
                         </li>`,
                     )}
                   </ul>
-                </div>`
+                </details>`
               : ''
           }
         </aside>
@@ -313,64 +318,26 @@ function experienceSection(config: PortfolioConfig, lang: Language, t: Translate
   </section>`;
 }
 
-function skillsSection(config: PortfolioConfig, lang: Language, t: Translate): Markup {
-  if (config.skills.length === 0) return html``;
-  return html`<section id="skills" class="section" aria-labelledby="skills-title">
-    <div class="wrap">
-      ${sectionHead('skills', t('skills.title'))}
-      <div class="skills">
-        ${config.skills.map(
-          (group) =>
-            html`<div class="card">
-              <h3>${group.category[lang]}</h3>
-              <p class="chips">${group.items.map((s) => html`<span class="chip">${s}</span>`)}</p>
-            </div>`,
-        )}
-      </div>
-    </div>
-  </section>`;
-}
-
-function stat(label: string, value: number | null, lang: Language, t: Translate, note?: string): Markup {
-  return html`<div class="stat">
-    <dt>${label}</dt>
-    <dd>
-      <span class="value">${value === null ? t('activity.unavailable') : formatNumber(value, lang)}</span
-      >${note ? html`<span class="note">${note}</span>` : ''}
-    </dd>
-  </div>`;
-}
-
-function partial(status: Coverage, t: Translate): string | undefined {
-  return status === 'partial' ? t('activity.partial') : undefined;
-}
-
-function activitySection(activity: ActivityModel, lang: Language, t: Translate, showCalendar: boolean): Markup {
-  const { commits, pullRequests, window } = activity;
+function activitySection(activity: ActivityModel, lang: Language, t: Translate, config: PortfolioConfig): Markup {
   return html`<section id="activity" class="section" aria-labelledby="activity-title">
     <div class="wrap">
-      ${sectionHead('activity', t('activity.title'), `${t('activity.period', { days: window.days, start: formatDay(window.start, lang), end: formatDay(window.end, lang) })} ${t('activity.collected', { date: formatCollected(activity.collectedAt, lang) })}`)}
-      <dl class="stats">
-        ${stat(t('activity.commits'), commits.current, lang, t)}
-        ${stat(t('activity.activeDays'), commits.activeDays, lang, t)}
-        ${stat(t('activity.activeProjects'), commits.activeProjects, lang, t)}
-        ${stat(t('activity.prsMerged'), pullRequests.merged, lang, t, partial(pullRequests.status, t))}
-      </dl>
-      ${commits.status !== 'complete' ? html`<p class="notice">${t('activity.unavailableNote')}</p>` : ''}
-      <div class="activity-grid">
-        ${showCalendar ? calendar(activity, lang, t) : ''}
-        <div class="activity-detail">${languages(activity, lang, t)} ${recent(activity, lang, t)}</div>
+      <div class="split-title">
+        <div>
+          <h2 id="activity-title">${t('activity.title')}</h2>
+          <p class="muted">${t('activity.period', { end: formatDay(activity.window.end, lang) })}</p>
+        </div>
+        <a class="text-link" href="${config.links.github}">${t('contact.githubCta')} ${icons.external}</a>
       </div>
-      <details class="method" id="method">
-        <summary>${t('activity.howTitle')}</summary>
-        <ul>
-          <li>${t('activity.how1')}</li>
-          <li>${t('activity.how2')}</li>
-          <li>${t('activity.how3')}</li>
-          <li>${t('activity.how4')}</li>
-          <li>${t('activity.how5', { version: activity.metricsVersion })}</li>
-        </ul>
-      </details>
+      ${
+        activity.commits.status !== 'complete' ||
+        (activity.languages.status === 'unavailable' && config.activity.showLanguages)
+          ? html`<p class="notice">${t('activity.unavailableNote')}</p>`
+          : ''
+      }
+      <div class="activity-grid">
+        ${config.activity.showCalendar ? calendar(activity, lang, t) : ''}
+        ${config.activity.showLanguages ? languages(activity, lang, t) : ''}
+      </div>
     </div>
   </section>`;
 }
@@ -399,9 +366,7 @@ function calendar(activity: ActivityModel, lang: Language, t: Translate): Markup
   return html`<figure class="calendar">
     <figcaption>
       <h3>${t('activity.calendarTitle', { days: history.days })}</h3>
-      <p class="muted">
-        ${t('activity.calendarSummary', { commits: formatNumber(total, lang), activeDays: active, start: formatDay(history.start, lang), end: formatDay(history.end, lang) })}
-      </p>
+      <p class="muted">${t('activity.calendarSummary', { commits: formatNumber(total, lang), activeDays: active })}</p>
     </figcaption>
     <div class="grid" aria-hidden="true">
       ${Array.from({ length: firstWeekday }, () => html`<span class="pad"></span>`)}${days.map((d) => html`<span class="l${level(d.count)}" title="${formatDay(d.day, lang)}: ${d.count}"></span>`)}
@@ -453,115 +418,87 @@ function languages(activity: ActivityModel, lang: Language, t: Translate): Marku
   </div>`;
 }
 
-function recent(activity: ActivityModel, lang: Language, t: Translate): Markup {
-  return html`<div class="recent">
-    <h3>${t('recent.title')}</h3>
-    ${
-      activity.recent.length === 0
-        ? html`<p class="muted">${t('recent.empty')}</p>`
-        : html`<ol>
-            ${activity.recent.map(
-              (r) =>
-                html`<li>
-                  <a href="${safeUrl(r.url) ?? '#projects'}">${r.name}</a
-                  ><span class="muted small"
-                    >${t('recent.lastCommit', { date: formatDay(r.lastCommitDate, lang) })}${r.commitsInWindow > 0 ? ` · ${t('recent.inWindow', { count: r.commitsInWindow })}` : ''}</span
-                  >
-                </li>`,
-            )}
-          </ol>`
-    }
-  </div>`;
-}
-
-function projectCard(entry: CatalogEntry, config: PortfolioConfig, lang: Language, t: Translate): Markup {
+function projectCard(entry: CatalogEntry, lang: Language, t: Translate): Markup {
   const { repo, category } = entry;
-  // An approved editorial summary wins over the repository's own (unreviewed) description.
-  const editorial = config.featured.find((f) => f.repository.toLowerCase() === repo.fullName.toLowerCase());
-  const description = editorial ? editorial.summary[lang] : describe(repo, lang);
-  const search = [repo.name, repo.language ?? '', ...repo.topics, description].join(' ').toLowerCase();
+  const { title, description } = projectInfo(repo, lang);
+  const search = [repo.name, title, repo.language, ...repo.topics, description].join(' ');
   return html`<li
     class="card project"
     data-search="${search}"
     data-language="${repo.language ?? ''}"
     data-category="${category}"
   >
-    <h3><a href="${safeUrl(repo.htmlUrl) ?? '#projects'}">${repo.name} ${icons.external}</a></h3>
+    <h3><a href="${safeUrl(repo.htmlUrl) ?? '#projects'}">${title} ${icons.external}</a></h3>
     ${description ? html`<p>${description}</p>` : ''}
     <p class="meta">
       ${repo.language ? html`<span class="chip">${repo.language}</span>` : ''}
       <span class="chip soft">${t(`category.${category}`)}</span>
       ${repo.archived ? html`<span class="chip soft">${t('projects.archived')}</span>` : ''}
       ${repo.fork ? html`<span class="chip soft">${t('projects.fork')}</span>` : ''}
-      ${repo.pushedAt ? html`<span class="muted small">${t('projects.updated', { date: formatDay(repo.pushedAt.slice(0, 10), lang) })}</span>` : ''}
     </p>
   </li>`;
 }
 
 function projectsSection(config: PortfolioConfig, catalog: Catalog, lang: Language, t: Translate): Markup {
-  const languagesInUse = [
-    ...new Set(catalog.entries.map((e) => e.repo.language).filter((l): l is string => Boolean(l))),
-  ].sort();
-  const categoriesInUse = [...new Set(catalog.entries.map((e) => e.category))];
-  const ordered = catalog.entries;
-  const preview = ordered.slice(0, CATALOG_PREVIEW);
-  const rest = ordered.slice(CATALOG_PREVIEW);
-  return html`<section id="projects" class="section" aria-labelledby="projects-title">
-    <div class="wrap">
-      ${sectionHead('projects', t('projects.title'))}
-      <form class="filters" data-filters hidden role="search">
-        <label>${t('projects.search')}<input type="search" name="q" autocomplete="off" /></label>
-        <label
-          >${t('projects.language')}<select name="language">
-            <option value="">${t('projects.all')}</option>
-            ${languagesInUse.map((l) => html`<option>${l}</option>`)}
-          </select></label
-        >
-        <label
-          >${t('projects.category')}<select name="category">
-            <option value="">${t('projects.all')}</option>
-            ${categoriesInUse.map((c) => html`<option value="${c}">${t(`category.${c}`)}</option>`)}
-          </select></label
-        >
-      </form>
-      <p class="muted" aria-live="polite" data-count data-template="${t('projects.showing', { count: '{count}' })}">
-        ${t('projects.showing', { count: catalog.entries.length })}
-      </p>
-      <ul class="projects">
-        ${preview.map((entry) => projectCard(entry, config, lang, t))}
-      </ul>
-      ${
-        rest.length
-          ? html`<details class="more" data-more>
-              <summary class="button ghost">${t('projects.showAll', { count: catalog.entries.length })}</summary>
-              <ul class="projects">
-                ${rest.map((entry) => projectCard(entry, config, lang, t))}
-              </ul>
+  const selected = new Set(config.featured.map((f) => f.repository.toLowerCase()));
+  const others = catalog.entries.filter(({ repo }) => !selected.has(repo.fullName.toLowerCase()));
+  const languagesInUse = [...new Set(others.map((e) => e.repo.language).filter((l): l is string => Boolean(l)))].sort();
+  const categoriesInUse = [...new Set(others.map((e) => e.category))];
+  const list = html` <form class="filters" data-filters hidden role="search">
+      <label>${t('projects.search')}<input type="search" name="q" autocomplete="off" /></label>
+      <label
+        >${t('projects.language')}<select name="language">
+          <option value="">${t('projects.all')}</option>
+          ${languagesInUse.map((l) => html`<option>${l}</option>`)}
+        </select></label
+      >
+      <label
+        >${t('projects.category')}<select name="category">
+          <option value="">${t('projects.all')}</option>
+          ${categoriesInUse.map((c) => html`<option value="${c}">${t(`category.${c}`)}</option>`)}
+        </select></label
+      >
+    </form>
+    <p
+      class="muted"
+      role="status"
+      data-count
+      data-single="${t('projects.single')}"
+      data-none="${t('projects.none')}"
+      data-template="${t('projects.showing')}"
+    ></p>
+    <ul class="projects">
+      ${others.map((entry) => projectCard(entry, lang, t))}
+    </ul>`;
+
+  return html`<section class="section wrap" id="work" aria-labelledby="work-title">
+    <div class="section-head">
+      <h2 id="work-title">${t(selected.size ? 'work.title' : 'projects.title')}</h2>
+    </div>
+    ${featured(config, lang, t)}
+    ${
+      !selected.size
+        ? html`<div id="projects">${list}</div>`
+        : others.length
+          ? html`<details id="projects" class="catalog">
+              <summary>${t('projects.other', { count: others.length })}</summary>
+              ${list}
             </details>`
           : ''
-      }
-      <p class="muted" data-empty hidden>${t('projects.none')}</p>
-      <p>
-        <a class="text-link" href="https://github.com/${config.username}?tab=repositories"
-          >${t('projects.moreOnGitHub')} ${icons.external}</a
-        >
-      </p>
-    </div>
+    }
   </section>`;
 }
 
-function contactSection(config: PortfolioConfig, lang: Language, t: Translate): Markup {
+function contactSection(config: PortfolioConfig, t: Translate): Markup {
   const { links } = config;
   return html`<section id="contact" class="section" aria-labelledby="contact-title">
     <div class="wrap">
       <div class="contact-card">
         <h2 id="contact-title">${t('contact.title')}</h2>
         <p>${t('contact.text')}</p>
-        ${config.profile.availability ? html`<p class="availability"><span class="dot" aria-hidden="true"></span>${config.profile.availability[lang]}</p>` : ''}
         <p class="actions">
           ${links.linkedin ? html`<a class="button primary" href="${links.linkedin}">${icons.linkedin}${t('contact.linkedinCta')}</a>` : ''}
           ${links.email ? html`<a class="button primary" href="mailto:${links.email}">${icons.mail}${t('contact.emailCta')}</a>` : ''}
-          <a class="button ghost" href="${links.github}">${icons.github}${t('contact.githubCta')}</a>
         </p>
       </div>
     </div>

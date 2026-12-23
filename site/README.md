@@ -18,9 +18,13 @@ change to `site/`, and publishes `site/dist` to GitHub Pages (`.github/workflows
 
 Only commit information approved for public release. The editor exports a draft of this JSON. Review the diff before committing it. Check changes to the profile, work history, links and both languages.
 
-Use one entry per position in `experience`. Set `end` to `null` for ongoing roles. The first four roles appear immediately and earlier roles are expandable. The site measures elapsed months from `profile.developmentSince` to the build month. Overlapping positions count once. Active days measure public commits and provide no estimate of hours worked.
+Use one entry per position in `experience`. Set `end` to `null` for ongoing roles. Order roles from newest to oldest. The page shows one entry per employer and groups previous roles under a disclosure. The developer journey counts elapsed months from `profile.githubSince`, falling back to `profile.developmentSince`. Only the duration is visible. Professional dates stay on each role.
 
-Short project summaries come from featured entries, then the bilingual captions in `src/site/summaries.ts`, then a short public description or the repository language and topics. The collector reads public metadata only. A successful inventory removes any featured repository that is no longer public. Changes to `src/config.ts` require `npm run schema` and an equivalent update to the private editor validator.
+Featured projects appear once. Other public repositories have a searchable, expandable list. Edit the bilingual names and captions in `src/site/summaries.ts`. New entries use their repository name and a short public description when available. The list and the career timeline work without JavaScript.
+
+The local SVG illustrations use finite CSS animations. Project previews play once when they enter the viewport. The system’s reduced motion setting turns off the animations and smooth scrolling.
+
+The collector reads public metadata only. A successful inventory removes any featured repository that is no longer public. Changes to `src/config.ts` require `npm run schema` and an equivalent update to the private editor validator.
 The email address only appears on the page if `links.email` is set.
 
 ## Commands
@@ -41,7 +45,7 @@ synthetic data without calling GitHub.
 
 ## How the numbers are calculated
 
-See `src/github/metrics.ts` (the page also explains it in "How these numbers are calculated").
+See `src/github/metrics.ts` for the definitions. The overview covers the recent window and the calendar covers the longer history.
 Commits are counted per repository on the default branch, filtered by author, deduplicated by SHA,
 over the last complete days in UTC. If any repository cannot be read, totals are hidden rather than
 under-counted. If the repository inventory fails, the build fails and the last good page stays online.

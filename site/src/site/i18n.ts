@@ -27,19 +27,6 @@ export function formatMonth(yearMonth: string, lang: Language): string {
   );
 }
 
-/** Collection time shown in Lisbon time with the zone named, as the plan asks. */
-export function formatCollected(iso: string, lang: Language): string {
-  return new Intl.DateTimeFormat(lang, {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    timeZone: 'Europe/Lisbon',
-    timeZoneName: 'short',
-  }).format(new Date(iso));
-}
-
 export function formatNumber(value: number, lang: Language): string {
   return new Intl.NumberFormat(lang).format(value);
 }

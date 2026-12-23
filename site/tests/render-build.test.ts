@@ -103,13 +103,14 @@ describe('build', () => {
 
   it('puts what a recruiter looks for first: availability, role, contact, education', async () => {
     const { en, pt } = await buildFixture();
-    expect(en).toContain('Open to backend / full-stack roles');
-    expect(pt).toContain('Aberto a vagas de back-end / full-stack');
+    expect(en).toContain('Open to backend and full-stack roles');
+    expect(pt).toContain('Aberto a vagas de back-end e full-stack');
     expect(en.indexOf('id="work"')).toBeLessThan(en.indexOf('id="activity"'));
-    expect(en.indexOf('id="experience"')).toBeLessThan(en.indexOf('id="activity"'));
+    expect(en.indexOf('id="experience"')).toBeLessThan(en.indexOf('id="work"'));
     expect(en).toContain('Message me on LinkedIn');
     expect(en).toContain('Universidade do Algarve');
-    expect(pt).toContain('Certificações');
+    expect(pt).toContain('Cursos e certificados');
+    expect(pt).toContain('Competências técnicas');
   });
 
   it('hides the availability badge when the config leaves it out', async () => {
@@ -119,7 +120,37 @@ describe('build', () => {
     const path = join(dir, 'portfolio.json');
     await writeFile(path, JSON.stringify(raw));
     const { en } = await buildFixture(() => {}, path);
-    expect(en).not.toContain('class="availability"');
+    expect(en).not.toContain('class="available"');
+  });
+
+  it('lists every public project once and keeps the remaining catalog accessible without JS', async () => {
+    const { en, pt, result } = await buildFixture();
+    for (const page of [en, pt]) {
+      expect(page).toContain('<details id="projects"');
+      expect(page).toContain('data-filters hidden');
+      for (const { repo } of result.catalog.entries) {
+        expect(page.toLowerCase().split(`href="${repo.htmlUrl.toLowerCase()}"`)).toHaveLength(2);
+      }
+      expect(page.match(/class="card project"/g)).toHaveLength(
+        result.catalog.entries.length - result.config.featured.length,
+      );
+      expect(page).not.toContain('class="stats"');
+      expect(page).not.toContain('id="method"');
+    }
+    expect(en).toContain('More projects (1)');
+    expect(pt).toContain('Outros projetos (1)');
+  });
+
+  it('keeps the projects section and direct links usable when no featured project is public', async () => {
+    const { en, pt } = await buildFixture((data) => {
+      data.repos = data.repos.filter((repo) => repo.name === 'old-study');
+    });
+    for (const page of [en, pt]) {
+      expect(page).toContain('id="work"');
+      expect(page).toContain('<div id="projects">');
+      expect(page).not.toContain('class="feature"');
+      expect(page).toContain('old-study');
+    }
   });
 });
 
@@ -141,7 +172,7 @@ describe('checkDist', () => {
 });
 
 it('counts calendar months from the first development role without double-counting concurrent jobs', () => {
-  expect(careerLength('2023-04', '2026-12-22', 'pt-BR')).toBe('3 anos 8 meses');
+  expect(careerLength('2023-04', '2026-12-22', 'pt-BR')).toBe('3 anos e 8 meses');
   expect(careerLength('2023-04', '2024-04-04', 'en')).toBe('1 yr');
   expect(careerLength('2023-12', '2024-01-02', 'pt-BR')).toBe('1 mês');
 });
@@ -150,20 +181,24 @@ it('shows current employment and keeps activity controls independent', async () 
   for (const page of [en, pt]) {
     expect(page).toContain('Angry Ventures');
     expect(page).toContain('Freelance');
-    expect(page.match(/<h3>Tallk.me<\/h3>/g)).toHaveLength(4);
+    expect(page.match(/<h3>Tallk\.me<\/h3>/g)).toHaveLength(1);
+    expect(page.match(/class="when"/g)).toHaveLength(7);
+    expect(page.match(/class="job-role"/g)).toHaveLength(7);
+    expect(page).toContain('<details class="earlier">');
+    expect(page.match(/datetime="2026-01"/g)).toHaveLength(2);
     expect(page).toContain('class="calendar"');
     expect(page).not.toContain('2026-08</time>');
   }
 });
 
 it('shows elapsed months without publishing the GitHub signup date', async () => {
-  expect(careerLength('2021-03-18', '2026-12-17T23:59:59Z', 'pt-BR')).toBe('5 anos 8 meses');
+  expect(careerLength('2021-03-18', '2026-12-17T23:59:59Z', 'pt-BR')).toBe('5 anos e 8 meses');
   expect(careerLength('2021-03-18', '2026-12-18T00:00:00Z', 'en')).toBe('5 yrs 9 mos');
   const { en, pt } = await buildFixture();
   expect(pt).toContain('Jornada como desenvolvedor');
   expect(pt).not.toContain('No GitHub desde');
   expect(pt).not.toContain('18 de mar. de 2021');
-  expect(pt).toContain('5 anos 9 meses');
+  expect(pt).toContain('5 anos e 9 meses');
   expect(en).toContain('Developer journey');
   expect(en).not.toContain('On GitHub since');
   expect(en).not.toContain('Mar 18, 2021');

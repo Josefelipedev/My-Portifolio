@@ -11,20 +11,20 @@
       "pt-BR": "Desenvolvedor full-stack"
     },
     "headline": {
-      "en": "Full-stack developer in Faro, Portugal. I build SaaS products with TypeScript, Node.js, React and Python.",
-      "pt-BR": "Desenvolvedor full-stack em Faro, Portugal. Crio produtos SaaS com TypeScript, Node.js, React e Python."
+      "en": "José Felipe, full-stack developer in Faro, Portugal. Explore my work in messaging, API integration and payments.",
+      "pt-BR": "José Felipe, desenvolvedor full-stack em Faro, Portugal. Conheça meus projetos de mensageria, integração de APIs e pagamentos."
     },
     "intro": {
-      "en": "I build real-time messaging platforms, integrate APIs and design the dashboards that support teams use every day.",
-      "pt-BR": "Crio plataformas de mensagens em tempo real, integro APIs e desenvolvo os painéis que equipes de atendimento usam no dia a dia."
+      "en": "I build APIs with Node.js and Python and design React dashboards for customer support teams.",
+      "pt-BR": "Crio APIs com Node.js e Python e desenvolvo painéis em React para equipes de atendimento."
     },
     "location": {
       "en": "Faro, Portugal",
       "pt-BR": "Faro, Portugal"
     },
     "availability": {
-      "en": "Open to backend / full-stack roles · Remote or Faro / Algarve",
-      "pt-BR": "Aberto a vagas de back-end / full-stack · Remoto ou Faro / Algarve"
+      "en": "Open to backend and full-stack roles",
+      "pt-BR": "Aberto a vagas de back-end e full-stack"
     },
     "spokenLanguages": [
       {
@@ -43,8 +43,8 @@
           "pt-BR": "Inglês"
         },
         "level": {
-          "en": "intermediate",
-          "pt-BR": "intermediário"
+          "en": "A2–B1",
+          "pt-BR": "A2–B1"
         }
       }
     ],
@@ -60,8 +60,8 @@
         "pt-BR": "Projeto individual"
       },
       "summary": {
-        "en": "I built a browser SDK that reports JavaScript errors to a Fastify API and a dashboard for investigating each failure.",
-        "pt-BR": "Criei um SDK que envia erros do navegador a uma API Fastify e um painel para investigar cada falha."
+        "en": "My SDK captures JavaScript errors in the browser. The dashboard shows the line of code that caused each error.",
+        "pt-BR": "O SDK captura erros de JavaScript no navegador. O painel mostra a linha do código original que causou cada erro."
       },
       "stack": [
         "TypeScript",
@@ -78,13 +78,13 @@
         "pt-BR": "Projeto em equipe no mestrado"
       },
       "summary": {
-        "en": "Our Java gateway receives sensor readings over MQTT and tracks system resource usage.",
-        "pt-BR": "Nosso gateway em Java recebe leituras de sensores via MQTT e acompanha o consumo de recursos do sistema."
+        "en": "We built a gateway that uses sensor readings to turn a humidifier on and off as humidity changes.",
+        "pt-BR": "Desenvolvemos um gateway que usa as leituras dos sensores para ligar ou desligar um umidificador conforme a umidade do ar."
       },
       "stack": [
         "Java",
         "MQTT",
-        "IoT"
+        "CoAP"
       ]
     },
     {
@@ -95,8 +95,8 @@
         "pt-BR": "Projeto individual"
       },
       "summary": {
-        "en": "I built a virtual microphone and camera for Linux that reduce background noise and blur the room during calls.",
-        "pt-BR": "Criei um microfone e uma câmera virtuais para Linux que reduzem o ruído e desfocam o fundo durante chamadas."
+        "en": "I built a virtual microphone and camera to filter out noise and blur the background during video calls.",
+        "pt-BR": "Criei um microfone e uma câmera virtuais para reduzir o ruído e desfocar o fundo nas videochamadas."
       },
       "stack": [
         "Rust",
@@ -108,28 +108,28 @@
   "experience": [
     {
       "title": {
-        "en": "Founder & Software Engineer",
-        "pt-BR": "Fundador e engenheiro de software"
-      },
-      "organization": "TheChats.me",
-      "start": "2026-01",
-      "end": null,
-      "summary": {
-        "en": "I build the shared inbox, live chat and CRM that keep customer conversations in one place. I work across NestJS services, the React dashboard and a Python AI assistant.",
-        "pt-BR": "Desenvolvo a caixa de entrada compartilhada, o chat e o CRM que reúnem as conversas com clientes. Trabalho nos serviços em NestJS, no painel React e no assistente de IA em Python."
-      }
-    },
-    {
-      "title": {
-        "en": "Web Developer (part-time)",
+        "en": "Web developer (part-time)",
         "pt-BR": "Desenvolvedor web (meio período)"
       },
       "organization": "Angry Ventures",
       "start": "2026-01",
       "end": null,
       "summary": {
-        "en": "I build WordPress plugins and React pages, connect third-party services and develop a Chrome extension.",
-        "pt-BR": "Crio plugins para WordPress e páginas em React, integro plataformas externas e desenvolvo uma extensão para o Chrome."
+        "en": "I build WordPress plugins, React components and a Chrome extension. I also integrate external services and resolve production issues.",
+        "pt-BR": "Desenvolvo plugins para WordPress, componentes em React e uma extensão para o Chrome. Também integro serviços externos e corrijo falhas em produção."
+      }
+    },
+    {
+      "title": {
+        "en": "Founder and software engineer",
+        "pt-BR": "Fundador e engenheiro de software"
+      },
+      "organization": "TheChats.me",
+      "start": "2026-01",
+      "end": null,
+      "summary": {
+        "en": "I built a shared inbox for WhatsApp, Instagram, Messenger and web chat. I also developed a Python assistant that answers questions using company documents.",
+        "pt-BR": "Criei uma caixa de entrada para WhatsApp, Instagram, Messenger e chat do site. Também desenvolvi um assistente em Python que responde a perguntas com base nos documentos da empresa."
       }
     },
     {
@@ -141,8 +141,8 @@
       "start": "2024-10",
       "end": "2025-08",
       "summary": {
-        "en": "I modernized parts of a communications platform and delivered features across its Node.js services and React interface.",
-        "pt-BR": "Modernizei partes de uma plataforma de comunicação e desenvolvi funcionalidades nos serviços em Node.js e na interface em React."
+        "en": "I helped split messaging and chatbots into separate services connected through Kafka. I reduced duplicate database queries in Node.js and Laravel APIs.",
+        "pt-BR": "Ajudei a separar mensagens e chatbots em serviços que se comunicam via Kafka. Reduzi consultas repetidas ao banco de dados nas APIs em Node.js e Laravel."
       }
     },
     {
@@ -154,8 +154,8 @@
       "start": "2024-03",
       "end": "2024-09",
       "summary": {
-        "en": "I built Flutter apps for commerce and services, including card payments, refunds and subscriptions.",
-        "pt-BR": "Criei aplicativos em Flutter para comércio e serviços, com pagamentos por cartão, reembolsos e assinaturas."
+        "en": "I integrated card payments, refunds and subscriptions into Flutter apps for online stores and service providers.",
+        "pt-BR": "Integrei pagamentos por cartão, reembolsos e assinaturas a aplicativos em Flutter para lojas virtuais e prestadores de serviços."
       }
     },
     {
@@ -167,8 +167,8 @@
       "start": "2023-04",
       "end": "2024-09",
       "summary": {
-        "en": "I moved into development and built React interfaces for a chatbot platform.",
-        "pt-BR": "Passei do suporte para o desenvolvimento e criei interfaces em React para uma plataforma de chatbots."
+        "en": "I built React and TypeScript interfaces for managing conversations and designing chatbot flows.",
+        "pt-BR": "Criei interfaces em React e TypeScript para gerenciar conversas e configurar fluxos de chatbots."
       }
     },
     {
@@ -180,8 +180,8 @@
       "start": "2022-12",
       "end": "2023-04",
       "summary": {
-        "en": "I diagnosed Linux and VoIP issues and supported customers remotely over SSH.",
-        "pt-BR": "Diagnostiquei problemas em Linux e VoIP e atendi clientes remotamente via SSH."
+        "en": "I diagnosed Linux server issues over SSH and configured VoIP systems with Asterisk.",
+        "pt-BR": "Diagnostiquei falhas em servidores Linux via SSH e configurei sistemas de telefonia VoIP com Asterisk."
       }
     },
     {
@@ -193,8 +193,8 @@
       "start": "2022-04",
       "end": "2022-11",
       "summary": {
-        "en": "I investigated incidents using logs, reproduced problems and tested fixes.",
-        "pt-BR": "Investiguei incidentes pelos logs, reproduzi problemas e testei correções."
+        "en": "I used logs to reproduce customer issues and tested fixes with the development team.",
+        "pt-BR": "Usei logs para reproduzir problemas relatados por clientes e testei correções com a equipe de desenvolvimento."
       }
     }
   ],
@@ -210,8 +210,8 @@
     },
     {
       "title": {
-        "en": "Degree in Internet Systems",
-        "pt-BR": "Tecnólogo em Sistemas para Internet"
+        "en": "Technology degree in Internet Systems",
+        "pt-BR": "Tecnologia em Sistemas para Internet"
       },
       "institution": "Instituto Federal Catarinense",
       "start": "2020-03",
@@ -231,7 +231,7 @@
     },
     {
       "name": "Docker Fundamentals",
-      "issuer": "Docker",
+      "issuer": "DIO",
       "date": "2024-09"
     },
     {
@@ -261,19 +261,21 @@
         "Node.js",
         "NestJS",
         "Python",
+        "PHP / Laravel",
         "PostgreSQL",
-        "PHP / Laravel"
+        "Kafka"
       ]
     },
     {
       "category": {
         "en": "Frontend and mobile",
-        "pt-BR": "Front-end e mobile"
+        "pt-BR": "Front-end e aplicativos"
       },
       "items": [
         "React",
         "React Native",
-        "Flutter"
+        "Flutter",
+        "WordPress"
       ]
     },
     {
@@ -284,9 +286,8 @@
       "items": [
         "Docker",
         "Linux",
-        "WireGuard",
-        "Cloudflare Workers",
-        "GitHub Actions"
+        "GitHub Actions",
+        "Cloudflare Workers"
       ]
     }
   ],
